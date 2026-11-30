@@ -12,20 +12,36 @@
 */
 window.RITUAL_TOUCH_FAQ = [
   {
+    domanda: "Cosa trovo nel percorso?",
+    risposta: "10 rituali guidati in video, da 15 a 20 minuti l’uno. Ti accompagno passo dopo passo con massaggio, digitopressione, stretching, respiro e consapevolezza. Ci sono rituali per prenderti cura di te, rituali da vivere in due con una persona cara e un rituale per il mattino. Puoi rivedere i video tutte le volte che vuoi."
+  },
+  {
     domanda: "Devo saper fare massaggi?",
     risposta: "No, non serve nessuna preparazione. Ogni rituale ti guida passo dopo passo: ti mostro dove appoggiare le mani, come muoverle e con quale ritmo. Non devi imparare una tecnica da professionista: conta come ti senti mentre lo fai. Se un gesto non ti viene perfetto, va bene così."
   },
   {
-    domanda: "Entrare nella cerchia costa qualcosa?",
-    risposta: "No, è gratuito. Lasci nome ed email, e se vuoi il cellulare, e ti scrivo quando apre il percorso completo: la data non è ancora fissata, e chi è nella cerchia la conoscerà prima di chiunque altro. Non c’è nessun obbligo di acquisto e puoi cancellarti in ogni momento con il link in fondo a ogni email."
+    domanda: "Posso viverlo con il partner o con una persona cara?",
+    risposta: "Sì. Nel percorso ci sono rituali per prenderti cura di te e rituali pensati per essere vissuti in due: impari a donare il rituale a una persona a cui vuoi bene, o a riceverlo da lei. Non serve esperienza a nessuna delle due persone: bastano la voglia di esserci e un po’ di attenzione reciproca."
+  },
+  {
+    domanda: "Quando apre il percorso?",
+    risposta: "La data non è ancora fissata. Le Meravigliose Creature la sapranno prima di chiunque altro, e nelle prime 48 ore dall’apertura avranno un prezzo riservato."
+  },
+  {
+    domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
+    risposta: "No, non costa nulla. Bastano nome ed email. Non c’è nessun obbligo di acquisto e puoi cancellarti in ogni momento con il link in fondo a ogni email."
+  },
+  {
+    domanda: "Cosa succede se lascio il numero di cellulare?",
+    risposta: "È facoltativo. Se lo lasci e sei tra le prime 10 persone a scegliere il percorso, ti chiamo io per conoscerti. Non lo uso per altro e non lo passo a nessuno."
+  },
+  {
+    domanda: "Cos’è il canale WhatsApp?",
+    risposta: "È il canale delle Meravigliose Creature: pubblico piccoli gesti di cura da provare subito. Scrivo solo io, poche volte. Nel canale nessuno vede il tuo numero, nemmeno io, e puoi uscire quando vuoi."
   },
   {
     domanda: "Cosa mi serve per vivere il rituale?",
     risposta: "Qualche minuto e un angolo dove nessuno ti disturbi: il divano, il letto, un tappeto. Abiti comodi aiutano. Se un rituale richiede qualcosa in più, per esempio un olio, lo trovi indicato all’inizio, così puoi prepararlo prima di cominciare."
-  },
-  {
-    domanda: "Posso viverlo con il partner o con una persona cara?",
-    risposta: "Sì. Nel percorso ci sono rituali per prenderti cura di te e rituali pensati per essere vissuti in due, con il partner o con una persona a cui vuoi bene. Non serve esperienza a nessuna delle due persone: bastano la voglia di esserci e un po’ di attenzione reciproca."
   },
   {
     domanda: "È un trattamento per dolori o problemi di salute?",
