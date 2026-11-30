@@ -1072,10 +1072,23 @@ label {
   padding-left: 14px;
   border-left: 2px solid var(--oro);
 }
+/* Scheda con foto: la foto sta in alto, a tutta larghezza */
+.modo--con-foto {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding-left: 0;
+  border-left: 0;
+}
+.modo--con-foto > div {
+  padding-left: 14px;
+  border-left: 2px solid var(--oro);
+}
 .modo__foto {
-  flex: none;
-  width: 88px;
-  height: 88px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   border-radius: 14px;
   object-fit: cover;
 }
@@ -1347,6 +1360,12 @@ label {
   text-align: center;
   color: var(--testo-3-scuro);
 }
+.carosello__nota {
+  font-size: 13px;
+  text-align: center;
+  color: var(--testo-3-scuro);
+  opacity: 0.85;
+}
 .carosello--visto .carosello__suggerimento {
   visibility: hidden;
 }
@@ -1397,6 +1416,17 @@ label {
   line-height: 1.5;
   color: var(--testo-3-chiaro);
 }
+.faq__tutte {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--verde);
+  font-size: 16px;
+  text-underline-offset: 4px;
+}
+.faq__tutte::after {
+  content: " →";
+}
+
 /* La pausa: il momento di respiro prima delle domande */
 .pausa {
   position: relative;

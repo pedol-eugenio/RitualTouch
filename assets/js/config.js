@@ -22,12 +22,11 @@
     L'indirizzo del modulo Kit (il valore di action="..." nel codice HTML di Kit).
     Se lo svuoti, il pulsante si disattiva e compare «Iscrizioni in apertura a breve.»
 
-  FOTO_SCATTO_01, FOTO_SCATTO_02, FOTO_SCATTO_03
-    Le foto della sezione «Per te / Con chi ami», quando ci saranno.
+  FOTO_PER_TE, FOTO_CON_CHI_AMI, FOTO_MATTINO
+    Le foto delle tre schede di «Cosa trovi nel percorso».
     Metti i file nella cartella assets/img e scrivi qui il percorso,
-    per esempio "assets/img/scatto-01.webp".
-    Finché sono vuote: al posto della foto grande c'è un fondo scuro con la frase,
-    e le due foto piccole non compaiono.
+    per esempio "assets/img/foto-per-te.webp" (orizzontale, circa 1200×900).
+    Finché sono vuote, la scheda mostra solo il testo.
 
   CITAZIONI_APPROVATE
     Le tre frasi della community nella sezione «Chi sono».
@@ -39,8 +38,9 @@ window.RITUAL_TOUCH_CONFIG = {
   VIDEO_TITOLO: "Il rituale del piede",
   KIT_FORM_ACTION: "https://app.kit.com/forms/10099436/subscriptions",
   FOTO_SCATTO_01: "",
-  FOTO_SCATTO_02: "",
-  FOTO_SCATTO_03: "",
+  FOTO_PER_TE: "assets/img/foto-per-te.webp",
+  FOTO_CON_CHI_AMI: "",
+  FOTO_MATTINO: "",
   CITAZIONI_APPROVATE: false
 };
 

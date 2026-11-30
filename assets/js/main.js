@@ -480,15 +480,17 @@
       grande.classList.add("foto-grande--con-foto");
     }
     [
-      ["FOTO_SCATTO_02", "[data-foto-per-te]"],
-      ["FOTO_SCATTO_03", "[data-foto-con-chi-ami]"]
-    ].forEach(function (coppia) {
-      var percorso = String(config[coppia[0]] || "").trim();
-      var posto = document.querySelector(coppia[1]);
+      ["FOTO_PER_TE", "[data-foto-per-te]", "Mani che si prendono cura di un piede, in una luce calda"],
+      ["FOTO_CON_CHI_AMI", "[data-foto-con-chi-ami]", "Due persone: una si prende cura dell’altra"],
+      ["FOTO_MATTINO", "[data-foto-mattino]", "Un gesto di cura al mattino, vicino alla finestra"]
+    ].forEach(function (voce) {
+      var percorso = String(config[voce[0]] || "").trim();
+      var posto = document.querySelector(voce[1]);
       if (!percorso || !posto) return;
-      var img = creaFoto(percorso, "modo__foto", "");
-      img.width = 88;
-      img.height = 88;
+      var img = creaFoto(percorso, "modo__foto", voce[2]);
+      img.width = 1200;
+      img.height = 900;
+      posto.closest(".modo").classList.add("modo--con-foto");
       posto.replaceWith(img);
     });
 
