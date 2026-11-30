@@ -38,7 +38,7 @@ window.RITUAL_TOUCH_CONFIG = {
   VIDEO_TITOLO: "Il rituale del piede",
   KIT_FORM_ACTION: "https://app.kit.com/forms/10099436/subscriptions",
   FOTO_SCATTO_01: "",
-  FOTO_PER_TE: "assets/img/foto-per-te.webp",
+  FOTO_PER_TE: "",
   FOTO_CON_CHI_AMI: "",
   FOTO_MATTINO: "",
   CITAZIONI_APPROVATE: false
