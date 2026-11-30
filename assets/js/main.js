@@ -413,7 +413,10 @@
       var a = arrivo.getBoundingClientRect();
       var i = iscrizione.getBoundingClientRect();
       var iscrizioneVisibile = i.top < altezza && i.bottom > sopra;
-      var mostra = a.bottom <= sopra && !iscrizioneVisibile;
+      // Dalla pausa finale in giù c'è già il suo pulsante: quello fisso si fa da parte
+      var pausa = document.querySelector(".pausa");
+      var finePagina = pausa ? pausa.getBoundingClientRect().top < altezza : false;
+      var mostra = a.bottom <= sopra && !iscrizioneVisibile && !finePagina;
       if (mostra === pulsante.classList.contains("visibile")) return;
       pulsante.classList.toggle("visibile", mostra);
       pulsante.setAttribute("aria-hidden", mostra ? "false" : "true");
