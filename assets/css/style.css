@@ -1072,65 +1072,41 @@ label {
   padding-left: 14px;
   border-left: 2px solid var(--oro);
 }
-/* Percorso: una foto a tutta larghezza e tre momenti numerati */
+/* Percorso: foto e tre momenti, affiancati su computer */
+.percorso {
+  max-width: calc(var(--colonna) + 48px);
+  margin: 28px auto 0;
+  padding: 0 24px;
+}
 .percorso-foto {
-  position: relative;
-  margin: 32px 0 0;
-  overflow: hidden;
+  margin: 0;
 }
 .percorso-foto img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-}
-.percorso-foto::after {
-  content: "";
-  position: absolute;
-  inset: 55% 0 0 0;
-  background: linear-gradient(to bottom, transparent, rgba(19, 42, 36, 0.55));
-  pointer-events: none;
-}
-.percorso-foto figcaption {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  z-index: 1;
-  font-family: var(--font-titoli);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 19px;
-  color: var(--avorio);
+  object-position: 50% 45%;
+  border-radius: 18px;
 }
 .momenti {
-  max-width: calc(var(--colonna) + 48px);
-  margin: 12px auto 0;
-  padding: 0 24px;
+  margin: 8px 0 0;
+  padding: 0;
   list-style: none;
 }
 .momento {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 14px;
-  padding: 22px 0;
+  padding: 18px 0;
   border-bottom: 1px solid rgba(201, 166, 107, 0.4);
 }
 .momento:last-child {
   border-bottom: 0;
-}
-.momento__numero {
-  padding-top: 3px;
-  font-family: var(--font-titoli);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 22px;
-  color: var(--oro-etichetta);
+  padding-bottom: 0;
 }
 .momento h3 {
   font-family: var(--font-titoli);
   font-weight: 600;
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1.2;
 }
 .momento p {
@@ -1140,33 +1116,25 @@ label {
   color: var(--testo-2-chiaro);
 }
 @media (min-width: 760px) {
-  .percorso-foto {
-    max-width: 900px;
-    margin: 40px auto 0;
-    border-radius: 24px;
+  .percorso {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: center;
+    max-width: 948px;
+    margin-top: 40px;
   }
   .percorso-foto img {
-    aspect-ratio: 16 / 9;
-    object-position: 50% 40%;
+    aspect-ratio: 4 / 3;
   }
-  .percorso-foto figcaption {
-    left: 32px;
-    bottom: 24px;
-    font-size: 22px;
+  #rituali .rituali__colonna {
+    max-width: 948px;
   }
   .momenti {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    max-width: 948px;
-    margin-top: 32px;
+    margin: 0;
   }
-  .momento {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 20px 0 0;
-    border-top: 1px solid rgba(201, 166, 107, 0.5);
-    border-bottom: 0;
+  .momento:first-child {
+    padding-top: 0;
   }
 }
 
