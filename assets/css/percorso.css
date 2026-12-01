@@ -34,7 +34,7 @@
   transform: scale(0.62);
 }
 .respiro__parole {
-  position: relative; display: grid;
+  position: relative; display: grid; justify-items: center;
   font-family: var(--font-titoli); font-style: italic; font-weight: 500; font-size: 20px;
   color: var(--oro-etichetta);
 }
@@ -42,7 +42,7 @@
 .respiro__trattieni, .respiro__fuori { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   /* 9 secondi: 3 inspira (il cerchio si apre), 3 trattieni (resta aperto), 3 espira (si chiude) */
-  .respiro__anello { animation: respiro 9s ease-in-out infinite; }
+  .respiro__anello { animation: respiro 9s linear infinite; }
   .respiro__dentro { animation: parola-1 9s linear infinite; }
   .respiro__trattieni { animation: parola-2 9s linear infinite; }
   .respiro__fuori { animation: parola-3 9s linear infinite; }
@@ -53,9 +53,19 @@
   66.6% { transform: scale(1); }
   100% { transform: scale(0.62); }
 }
-@keyframes parola-1 { 0%, 30% { opacity: 1; } 33.3%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes parola-2 { 0%, 31% { opacity: 0; } 34%, 63.5% { opacity: 1; } 66.6%, 100% { opacity: 0; } }
-@keyframes parola-3 { 0%, 64.5% { opacity: 0; } 67.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.respiro__secondi { position: relative; display: flex; gap: 7px; margin-top: 8px; }
+.respiro__secondi i { width: 6px; height: 6px; border-radius: 50%; background-color: rgba(110, 85, 39, 0.25); }
+@media (prefers-reduced-motion: no-preference) {
+  .respiro__secondi i:nth-child(1) { animation: secondo-1 3s steps(1, end) infinite; }
+  .respiro__secondi i:nth-child(2) { animation: secondo-2 3s steps(1, end) infinite; }
+  .respiro__secondi i:nth-child(3) { animation: secondo-3 3s steps(1, end) infinite; }
+}
+@keyframes secondo-1 { 0% { background-color: var(--oro-etichetta); } }
+@keyframes secondo-2 { 0% { background-color: rgba(110, 85, 39, 0.25); } 33.33% { background-color: var(--oro-etichetta); } }
+@keyframes secondo-3 { 0% { background-color: rgba(110, 85, 39, 0.25); } 66.66% { background-color: var(--oro-etichetta); } }
+@keyframes parola-1 { 0%, 33.2% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+@keyframes parola-2 { 0%, 33.2% { opacity: 0; } 33.34%, 66.5% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
+@keyframes parola-3 { 0%, 66.5% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
 .respiro__invito { margin-top: 20px; font-size: 17px; color: var(--testo-2-chiaro); }
 .respiro__titolo { margin-top: 56px; font-size: 36px; line-height: 1.08; }
 .respiro__frasi { display: grid; gap: 22px; max-width: 24em; margin-top: 28px; }
@@ -156,7 +166,7 @@
   border-top: 1px solid rgba(201, 166, 107, 0.35);
   font-size: 15px; color: var(--testo-2-scuro); text-decoration: none;
 }
-.natura__logo img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background-color: var(--avorio); }
+.natura__logo img { width: 104px; height: 104px; padding: 4px; border-radius: 22px; background-color: #fff; }
 .natura__raccolti {
   margin-top: 24px; padding: 10px 20px; border: 1px solid var(--oro); border-radius: 999px;
   font-size: 17px; color: var(--avorio);

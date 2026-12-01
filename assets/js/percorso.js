@@ -57,7 +57,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   },
   {
     domanda: "Come funziona la raccolta dei mozziconi?",
-    risposta: "Ogni volta che una persona entra nel percorso, raccolgo 10 mozziconi da terra insieme a 10ksteps4future. Un mese dopo l’apertura andiamo a raccoglierli e pubblichiamo la raccolta insieme, sui profili di entrambi, con foto, luoghi e numeri. Il totale lo aggiorno anche su questa pagina."
+    risposta: "Ogni volta che una persona entra nel percorso, raccolgo 10 mozziconi da terra insieme a 10ksteps4future. Un mese dopo l’apertura andiamo a raccoglierli e pubblico la raccolta sul mio profilo, con foto, luoghi e numeri. Il totale lo aggiorno anche su questa pagina."
   },
   {
     domanda: "È un trattamento per dolori o problemi di salute?",

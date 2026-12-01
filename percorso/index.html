@@ -31,11 +31,11 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/percorso.css">
+  <link rel="stylesheet" href="../assets/css/percorso.css?v=3">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/percorso.js"></script>
+  <script src="../assets/js/percorso.js?v=3"></script>
   <script src="../assets/js/faq.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
 </head>
@@ -66,6 +66,10 @@
                srcset="../assets/img/andrea-copertina-480.webp 480w, ../assets/img/andrea-copertina-648.webp 648w"
                sizes="(min-width: 900px) 560px, calc(100vw - 48px)"
                width="648" height="810" alt="" fetchpriority="high" decoding="async">
+          <div class="video__testi">
+            <p class="video__titolo" data-video-titolo>Il rituale del piede</p>
+            <p class="etichetta video__etichetta" data-video-etichetta data-video-etichetta-breve>In arrivo</p>
+          </div>
           <p class="video__avviso" data-video-avviso>Il video arriva tra pochi giorni.</p>
           <button type="button" class="video__play" data-video-play aria-label="Guarda l’assaggio" hidden>
             <span class="video__anello" aria-hidden="true">
@@ -76,7 +80,6 @@
         <p class="p-assaggio">Qui vedi solo una parte. Nel percorso trovi il rituale completo.</p>
       </div>
       <div class="p-azioni">
-        <p class="p-fatti">Accesso senza scadenza.</p>
         <a class="pulsante pulsante--oro p-azioni__pulsante" href="#scegli">Entra nel percorso</a>
         <a class="p-azioni__link" href="#contenuto">Scopri cosa trovi dentro</a>
       </div>
@@ -89,6 +92,8 @@
     <div class="respiro__cerchio" aria-hidden="true">
       <span class="respiro__anello"></span>
       <span class="respiro__parole"><span class="respiro__dentro">Inspira</span><span class="respiro__trattieni">Trattieni</span><span class="respiro__fuori">Espira</span></span>
+      <!-- Un puntino per ogni secondo: si accendono uno alla volta, 1, 2, 3 -->
+      <span class="respiro__secondi"><i></i><i></i><i></i></span>
     </div>
     <p class="respiro__invito">Prima di continuare, un respiro.</p>
     <h2 id="titolo-riconosci" class="respiro__titolo">Forse ti riconosci.</h2>
@@ -248,11 +253,11 @@
       <h2 id="titolo-natura" class="natura__titolo">Un gesto anche per la natura</h2>
       <div class="natura__testo">
         <p>La natura mi sta a cuore da sempre. Così, ogni volta che una persona entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
-        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>. Ogni raccolta la pubblichiamo insieme, sui nostri profili, con foto e numeri.</p>
+        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>. Ogni raccolta la pubblico sul mio profilo, con foto e numeri.</p>
       </div>
       <!-- Niente link: chi legge resta sulla pagina. La verifica sono i post pubblicati insieme. -->
       <div class="natura__logo">
-        <img src="../assets/img/10ksteps4future.png" alt="" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()">
+        <img src="../assets/img/10ksteps4future.webp" alt="Logo di 10ksteps4future" width="120" height="120" loading="lazy" decoding="async">
         <span>In collaborazione con 10ksteps4future</span>
       </div>
       <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
