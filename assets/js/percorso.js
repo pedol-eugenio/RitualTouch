@@ -16,9 +16,12 @@
     Quando le 48 ore finiscono, svuota CHECKOUT_CREATURE: chi riapre
     il link vede di nuovo il prezzo pieno.
 
-  MOZZICONI_PER_PERSONA / ASSOCIAZIONE
-    Quanti mozziconi raccogli per ogni persona che entra
-    e il nome dell'associazione con cui fai la raccolta.
+  MOZZICONI_PER_PERSONA
+    Quanti mozziconi raccogli per ogni persona che entra.
+
+  MOZZICONI_RACCOLTI
+    Quanti ne hai raccolti finora (es. "3.200").
+    Finché è vuoto, la riga «Finora raccolti» non compare.
 */
 window.RITUAL_TOUCH_PERCORSO = {
   PREZZO: "",
@@ -26,8 +29,8 @@ window.RITUAL_TOUCH_PERCORSO = {
   PREZZO_CREATURE: "",
   CHECKOUT_CREATURE: "",
   CREATURE_FINO_AL: "",
-  MOZZICONI_PER_PERSONA: "",
-  ASSOCIAZIONE: ""
+  MOZZICONI_PER_PERSONA: "10",
+  MOZZICONI_RACCOLTI: ""
 };
 
 /* Le domande della pagina del percorso (stesse regole di faq.js) */
@@ -46,7 +49,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   },
   {
     domanda: "Per quanto tempo posso vedere i video?",
-    risposta: "Tutte le volte che vuoi, da telefono, tablet o computer. Puoi ripetere un rituale ogni giorno o tornarci quando ne senti il bisogno."
+    risposta: "L’accesso non scade. Rivedi i rituali tutte le volte che vuoi, da telefono, tablet o computer: puoi ripeterne uno ogni giorno o tornarci quando ne senti il bisogno."
   },
   {
     domanda: "Posso viverlo con il partner o con una persona cara?",
@@ -54,7 +57,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   },
   {
     domanda: "È un trattamento per dolori o problemi di salute?",
-    risposta: "No. I rituali sono esperienze di benessere, cura e presenza: non sono una terapia e non sostituiscono trattamenti o indicazioni mediche. Se hai dolori, una patologia o sei in gravidanza, chiedi prima al tuo medico se i gesti proposti sono adatti a te. E durante il rituale ascolta sempre il tuo corpo: se qualcosa non ti fa stare bene, fermati."
+    risposta: "No. I rituali sono esperienze di benessere e presenza: non sono una terapia e non sostituiscono trattamenti o indicazioni mediche. Se hai dolori, una patologia o sei in gravidanza, chiedi prima al tuo medico se i gesti proposti sono adatti a te. E durante il rituale ascolta sempre il tuo corpo: se qualcosa non ti fa stare bene, fermati."
   }
 ];
 
@@ -79,7 +82,10 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
     }
     scrivi("[data-prezzo]", prezzo);
     scrivi("[data-mozziconi]", v(c.MOZZICONI_PER_PERSONA));
-    scrivi("[data-associazione]", v(c.ASSOCIAZIONE));
+    if (v(c.MOZZICONI_RACCOLTI)) {
+      scrivi("[data-raccolti]", v(c.MOZZICONI_RACCOLTI));
+      [].forEach.call(document.querySelectorAll("[data-raccolti-box]"), function (el) { el.hidden = false; });
+    }
 
     // Prezzo riservato: mostra anche il prezzo pieno barrato e la scadenza
     if (creature) {

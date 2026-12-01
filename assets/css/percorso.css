@@ -36,13 +36,53 @@ section h2 em {
   color: var(--verde);
 }
 
+/* ---------- 1. Apertura ---------- */
+.p-assaggio {
+  max-width: 30em;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--testo-3-scuro);
+}
+.p-azioni {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.p-fatti {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.p-fatti li {
+  padding: 7px 14px;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--testo-2-scuro);
+}
+.p-fatti strong {
+  font-weight: 500;
+  color: var(--avorio);
+}
+.p-azioni__pulsante {
+  width: 100%;
+  max-width: 360px;
+}
+.p-azioni__link {
+  font-size: 15px;
+  color: var(--beige);
+}
+
 /* ---------- 2. Ti riconosci? ---------- */
 .riconosci {
-  padding: 72px 0 56px;
+  padding: 64px 0;
+  background-color: var(--beige);
   text-align: center;
 }
 .riconosci h2 {
-  margin-top: 22px;
   font-size: 36px;
   line-height: 1.08;
 }
@@ -55,7 +95,7 @@ section h2 em {
 .riconosci__lista li {
   padding: 18px 20px;
   border-radius: 16px;
-  background-color: var(--beige);
+  background-color: var(--avorio);
   font-family: var(--font-titoli);
   font-style: italic;
   font-weight: 500;
@@ -178,35 +218,77 @@ section h2 em {
   color: var(--verde);
 }
 .contenuto__nota {
-  margin-top: 16px;
+  margin-top: 24px;
   font-size: 16px;
   font-style: italic;
+  text-align: center;
   color: var(--testo-2-chiaro);
 }
-.inpiu {
+.inpiu__etichetta {
   margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(19, 42, 36, 0.15);
 }
-.inpiu__lista {
+.inpiu {
   display: grid;
-  gap: 18px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 14px;
 }
-.inpiu__lista li {
-  padding-left: 14px;
-  border-left: 2px solid var(--oro);
+.inpiu__voce {
+  padding: 18px 20px;
+  border: 1px solid rgba(201, 166, 107, 0.55);
+  border-radius: 16px;
 }
-.inpiu__lista h3 {
+.inpiu__voce h3 {
   font-weight: 600;
   font-size: 22px;
   line-height: 1.2;
 }
-.inpiu__lista p {
-  margin-top: 2px;
+.inpiu__voce p {
+  margin-top: 4px;
   font-size: 16px;
   line-height: 1.5;
   color: var(--testo-2-chiaro);
+}
+.p-cta {
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  margin: 28px auto 0;
+}
+
+/* ---------- 5. Testimonianze, tutte visibili ---------- */
+.prove {
+  padding: 72px 0;
+}
+.prove h2 {
+  margin-top: 12px;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.prove .p-testo {
+  margin-top: 8px;
+}
+.prove__griglia {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+.prove__card {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f6f1e6, #e9e0cf);
+  box-shadow: 0 10px 30px rgba(19, 42, 36, 0.08);
+}
+.prove__card img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.prove__nota {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--testo-3-chiaro);
 }
 
 /* ---------- 6. Natura ---------- */
@@ -230,6 +312,26 @@ section h2 em {
 }
 .natura strong {
   font-weight: 500;
+  color: var(--verde);
+}
+.natura__numero {
+  margin-top: 22px;
+  font-family: var(--font-titoli);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--oro-etichetta);
+}
+.natura__numero + .p-testo {
+  margin-top: 8px;
+}
+.natura a {
+  color: var(--verde);
+  font-weight: 500;
+}
+.natura__raccolti {
+  margin-top: 18px;
+  font-size: 17px;
   color: var(--verde);
 }
 .natura__frase {
@@ -356,6 +458,44 @@ section h2 em {
 }
 
 @media (min-width: 760px) {
+  .p-arrivo .arrivo__griglia {
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas:
+      ". media"
+      "etichetta media"
+      "titolo media"
+      "sotto media"
+      "azioni media"
+      ". media";
+  }
+  .p-azioni {
+    grid-area: azioni;
+    justify-items: start;
+    margin-top: 32px;
+  }
+  .p-fatti {
+    justify-content: flex-start;
+  }
+  .p-assaggio {
+    text-align: center;
+  }
+  .prove__griglia {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .prove h2 {
+    font-size: 46px;
+  }
+  .prove {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+  .inpiu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .p-colonna--larga {
+    max-width: 1000px;
+  }
   .riconosci h2,
   .metodo h2,
   .contenuto h2 {
