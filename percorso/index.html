@@ -55,7 +55,7 @@
     <div class="arrivo__griglia">
       <p class="etichetta arrivo__etichetta">Il percorso Ritual Touch</p>
       <h1 id="titolo-arrivo" class="arrivo__titolo">Il tuo momento, <em>ogni volta che vuoi.</em></h1>
-      <p class="arrivo__sotto">10 rituali guidati in video per sentirti bene nel tuo corpo, svegliarti con calma e donare il contatto a chi vuoi bene.</p>
+      <p class="arrivo__sotto">10 rituali guidati di 15–20 minuti per sentirti bene nel tuo corpo, svegliarti con calma e donare il contatto a chi vuoi bene.</p>
       <div class="arrivo__media">
         <div class="video" data-video>
           <!-- Per ora un assaggio del rituale del piede: va sostituito con il video di presentazione del percorso -->
@@ -76,7 +76,7 @@
         <p class="p-assaggio">Qui vedi solo una parte. Nel percorso trovi il rituale completo.</p>
       </div>
       <div class="p-azioni">
-        <p class="p-fatti">10 rituali di 15–20 minuti, con accesso senza scadenza.</p>
+        <p class="p-fatti">Accesso senza scadenza.</p>
         <a class="pulsante pulsante--oro p-azioni__pulsante" href="#scegli">Entra nel percorso</a>
         <a class="p-azioni__link" href="#contenuto">Scopri cosa trovi dentro</a>
       </div>
@@ -94,10 +94,10 @@
     <h2 id="titolo-riconosci" class="respiro__titolo">Forse ti riconosci.</h2>
     <ul class="respiro__frasi">
       <li data-dissolvenza>Vorresti dedicarti del tempo, ma non sai da dove cominciare.</li>
-      <li data-dissolvenza>Vorresti prenderti cura, con le tue mani, di te e di chi vuoi bene.</li>
+      <li data-dissolvenza>Vorresti vivere del tempo di qualità con te e con le persone a cui vuoi bene.</li>
       <li data-dissolvenza>Le giornate partono di corsa e finiscono stanche.</li>
     </ul>
-    <p class="respiro__risposta" data-dissolvenza>Il percorso nasce per questo, e ti guido passo passo.</p>
+    <p class="respiro__risposta" data-dissolvenza>Il percorso nasce per questo.</p>
   </section>
 
   <!-- ========== 3. COSA TROVI NEL PERCORSO ==========
@@ -107,26 +107,38 @@
       <h2 id="titolo-contenuto" class="contenuto__titolo">Cosa trovi nel percorso</h2>
       <p class="contenuto__sotto">10 rituali, da 15 a 20 minuti l’uno.</p>
 
-      <div class="corpo">
-        <div class="corpo__testa">
-          <h3>Per te</h3>
-          <p>Otto rituali, uno per ogni parte del corpo, da fare su di te.</p>
-        </div>
-        <ul class="corpo__zone">
-          <li>Piedi</li><li>Gambe</li><li>Zona lombare e glutei</li><li>Pancia</li>
-          <li>Petto, spalle e collo</li><li>Braccia</li><li>Mani</li><li>Testa e volto</li>
-        </ul>
-      </div>
+      <div class="gruppi">
+        <article class="gruppo">
+          <div class="gruppo__testa">
+            <h3>Per te</h3>
+            <span class="gruppo__quanti">8 rituali</span>
+          </div>
+          <p class="gruppo__testo">Un rituale per ogni parte del corpo, da vivere su di te.</p>
+          <ul class="gruppo__zone">
+            <li>Piedi</li><li>Gambe</li>
+            <li>Zona lombare e glutei</li><li>Pancia</li>
+            <li>Petto, spalle e collo</li><li>Braccia</li>
+            <li>Mani</li><li>Testa e volto</li>
+          </ul>
+        </article>
 
-      <div class="momenti">
-        <div class="momento">
-          <h3>Al mattino</h3>
-          <p>Il rituale del risveglio: respiro e movimento per sentire tutto il corpo e iniziare la giornata con presenza.</p>
-        </div>
-        <div class="momento">
-          <h3>Con chi vuoi bene</h3>
-          <p>Il rituale della schiena, con digitopressione e olio, da donare a una persona cara e da ricevere da lei.</p>
-        </div>
+        <article class="gruppo">
+          <div class="gruppo__testa">
+            <h3>Al mattino</h3>
+            <span class="gruppo__quanti">1 rituale</span>
+          </div>
+          <p class="gruppo__testo">Il rituale del risveglio: movimento, stretching dinamico e pratiche manuali per svegliare tutto il corpo e dargli energia.</p>
+        </article>
+
+        <article class="gruppo">
+          <div class="gruppo__testa">
+            <h3>Con chi vuoi bene</h3>
+            <span class="gruppo__quanti">1 rituale</span>
+          </div>
+          <p class="gruppo__testo">Il rituale della schiena, da donare e da ricevere. Oltre al beneficio del trattamento, ti aiuta a conoscere meglio la persona a cui vuoi bene e a creare una connessione più autentica.</p>
+          <p class="gruppo__testo">In un mondo sempre più distante, il contatto avvicina. Con il partner, un genitore, un fratello o una sorella, un’amica o un amico.</p>
+          <p class="gruppo__nota">Da vivere con persone in buona salute.</p>
+        </article>
       </div>
 
       <div class="inpiu">
@@ -138,7 +150,7 @@
         </ul>
       </div>
 
-      <p class="contenuto__nota">Da telefono, tablet o computer. L’accesso non scade.</p>
+      <p class="contenuto__nota">Da telefono, tablet o computer.<br>L’accesso non scade.</p>
       <a class="pulsante pulsante--oro p-cta" href="#scegli">Entra nel percorso</a>
     </div>
   </section>
@@ -227,7 +239,12 @@
        Poco testo, nella voce di Andrea. Il logo dell'associazione compare
        quando c'è il file assets/img/10ksteps4future.png (finché manca, si legge il nome). -->
   <section id="natura" class="natura scuro" aria-labelledby="titolo-natura">
-    <div class="p-colonna natura__box">
+    <div class="natura__box">
+      <svg class="natura__germoglio" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M32 58V30" />
+        <path d="M32 36C32 26 24 19 12 19c0 11 8 17 20 17Z" />
+        <path d="M32 30c0-12 9-20 22-20 0 13-9 20-22 20Z" />
+      </svg>
       <h2 id="titolo-natura" class="natura__titolo">Un gesto anche per la natura</h2>
       <div class="natura__testo">
         <p>La natura mi sta a cuore da sempre. Per questo, per ogni persona che entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
@@ -282,7 +299,7 @@
     <div class="pausa p-pausa" data-dissolvenza>
       <span class="pausa__linea" aria-hidden="true"></span>
       <p class="pausa__titolo">Volersi bene <em>non è un altro compito.</em></p>
-      <p class="pausa__frase">Non devi farlo perfettamente.<br>Devi solo concederti il momento.</p>
+      <p class="pausa__frase">Non devi farlo perfettamente.<br>Concediti solo il momento.</p>
       <a class="pausa__pulsante" href="#scegli">Entra nel percorso</a>
     </div>
 
