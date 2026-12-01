@@ -66,7 +66,7 @@
 @keyframes parola-1 { 0%, 33.2% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
 @keyframes parola-2 { 0%, 33.2% { opacity: 0; } 33.34%, 66.5% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
 @keyframes parola-3 { 0%, 66.5% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
-.respiro__invito { margin-top: 20px; font-size: 17px; color: var(--testo-2-chiaro); }
+.respiro__invito { margin-top: 22px; font-family: var(--font-titoli); font-style: italic; font-weight: 500; font-size: 24px; color: var(--verde); }
 .respiro__titolo { margin-top: 56px; font-size: 36px; line-height: 1.08; }
 .respiro__frasi { display: grid; gap: 22px; max-width: 24em; margin-top: 28px; }
 .respiro__frasi li {
