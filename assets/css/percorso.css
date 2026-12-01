@@ -38,16 +38,24 @@
   font-family: var(--font-titoli); font-style: italic; font-weight: 500; font-size: 20px;
   color: var(--oro-etichetta);
 }
-.respiro__dentro, .respiro__fuori { grid-area: 1 / 1; }
-.respiro__fuori { opacity: 0; }
+.respiro__dentro, .respiro__trattieni, .respiro__fuori { grid-area: 1 / 1; }
+.respiro__trattieni, .respiro__fuori { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .respiro__anello { animation: respiro 8s ease-in-out infinite; }
-  .respiro__dentro { animation: respiro-dentro 8s ease-in-out infinite; }
-  .respiro__fuori { animation: respiro-fuori 8s ease-in-out infinite; }
+  /* 9 secondi: 3 inspira (il cerchio si apre), 3 trattieni (resta aperto), 3 espira (si chiude) */
+  .respiro__anello { animation: respiro 9s ease-in-out infinite; }
+  .respiro__dentro { animation: parola-1 9s linear infinite; }
+  .respiro__trattieni { animation: parola-2 9s linear infinite; }
+  .respiro__fuori { animation: parola-3 9s linear infinite; }
 }
-@keyframes respiro { 0%, 100% { transform: scale(0.62); } 50% { transform: scale(1); } }
-@keyframes respiro-dentro { 0%, 40% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes respiro-fuori { 0%, 42% { opacity: 0; } 52%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes respiro {
+  0% { transform: scale(0.62); }
+  33.3% { transform: scale(1); }
+  66.6% { transform: scale(1); }
+  100% { transform: scale(0.62); }
+}
+@keyframes parola-1 { 0%, 30% { opacity: 1; } 33.3%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes parola-2 { 0%, 31% { opacity: 0; } 34%, 63.5% { opacity: 1; } 66.6%, 100% { opacity: 0; } }
+@keyframes parola-3 { 0%, 64.5% { opacity: 0; } 67.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 .respiro__invito { margin-top: 20px; font-size: 17px; color: var(--testo-2-chiaro); }
 .respiro__titolo { margin-top: 56px; font-size: 36px; line-height: 1.08; }
 .respiro__frasi { display: grid; gap: 22px; max-width: 24em; margin-top: 28px; }
@@ -149,7 +157,6 @@
   font-size: 15px; color: var(--testo-2-scuro); text-decoration: none;
 }
 .natura__logo img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background-color: var(--avorio); }
-@media (hover: hover) { .natura__logo:hover span { text-decoration: underline; } }
 .natura__raccolti {
   margin-top: 24px; padding: 10px 20px; border: 1px solid var(--oro); border-radius: 999px;
   font-size: 17px; color: var(--avorio);
@@ -158,6 +165,7 @@
 /* ---------- 7. Prezzo ---------- */
 .scegli { padding: 80px 0; background-color: var(--beige); }
 .scegli__titolo { font-size: 38px; line-height: 1.08; text-align: center; }
+.scegli__sotto { margin-top: 6px; font-family: var(--font-titoli); font-style: italic; font-weight: 500; font-size: 24px; text-align: center; color: var(--oro-etichetta); }
 .offerta {
   display: grid; justify-items: center; max-width: 460px; margin: 28px auto 0; padding: 32px 24px 28px;
   border: 1px solid rgba(201, 166, 107, 0.7);

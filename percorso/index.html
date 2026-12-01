@@ -84,17 +84,17 @@
   </section>
 
   <!-- ========== 2. UN RESPIRO, POI: TI RICONOSCI? ==========
-       Il cerchio d'oro respira (4 secondi dentro, 4 fuori): è la centratura della pagina. -->
+       Il cerchio d'oro respira come nei rituali: 3 secondi dentro, 3 trattieni, 3 fuori: è la centratura della pagina. -->
   <section id="riconosci" class="respiro chiaro respiro--beige" aria-labelledby="titolo-riconosci">
     <div class="respiro__cerchio" aria-hidden="true">
       <span class="respiro__anello"></span>
-      <span class="respiro__parole"><span class="respiro__dentro">Inspira</span><span class="respiro__fuori">Espira</span></span>
+      <span class="respiro__parole"><span class="respiro__dentro">Inspira</span><span class="respiro__trattieni">Trattieni</span><span class="respiro__fuori">Espira</span></span>
     </div>
     <p class="respiro__invito">Prima di continuare, un respiro.</p>
     <h2 id="titolo-riconosci" class="respiro__titolo">Forse ti riconosci.</h2>
     <ul class="respiro__frasi">
-      <li data-dissolvenza>Vorresti dedicarti del tempo, ma non sai da dove cominciare.</li>
-      <li data-dissolvenza>Vorresti vivere del tempo di qualità con te e con le persone a cui vuoi bene.</li>
+      <li data-dissolvenza>Vorresti prenderti cura di te, ma non sai da dove cominciare.</li>
+      <li data-dissolvenza>Vorresti sentire più vicine le persone a cui vuoi bene.</li>
       <li data-dissolvenza>Le giornate partono di corsa e finiscono stanche.</li>
     </ul>
     <p class="respiro__risposta" data-dissolvenza>Il percorso nasce per questo.</p>
@@ -146,7 +146,7 @@
         <ul class="inpiu__lista">
           <li><strong>Il rituale prima di dormire</strong>: un video rilassante in cui la mia voce ti guida, con una musica dolce in sottofondo, per lasciare andare la giornata.</li>
           <li><strong>Parole che accompagnano</strong>: spunti di riflessione via email, nati in anni di letture e di lavoro con le persone.</li>
-          <li><strong>Una chiamata con me</strong>, per le prime 10 persone che lasciano il numero.</li>
+          <li><strong>Una chiamata con me</strong>, per le prime 10 persone che acquistano e lasciano il numero.</li>
         </ul>
       </div>
 
@@ -177,8 +177,8 @@
               <p class="prima-di__testo">anni di trattamenti a domicilio</p>
             </div>
             <div class="prima-di__riquadro">
-              <p class="prima-di__numero">2.300+</p>
-              <p class="prima-di__testo">trattamenti nelle case delle persone</p>
+              <p class="prima-di__numero"><span aria-hidden="true" data-contatore="140000" data-contatore-dopo="+">140.000+</span><span class="solo-lettori">140.000+</span></p>
+              <p class="prima-di__testo">persone mi seguono sui social</p>
             </div>
           </div>
           <p class="prima-di__frase">Per anni sono andato io dalle persone.<br>Ora anche il rituale arriva da te.</p>
@@ -187,7 +187,7 @@
     </div>
     <div class="prova prova--larga" data-dissolvenza>
       <p class="prova__titolo">Prima di te, l’hanno già provato.</p>
-      <p class="prova__sotto">Ecco cosa mi hanno scritto.</p>
+      <p class="prova__sotto">Ecco alcuni messaggi.</p>
       <div class="carosello" data-carosello>
         <div class="carosello__binario" tabindex="0" role="region" aria-label="Messaggi di chi ha provato il rituale" data-carosello-binario>
           <figure class="carosello__card">
@@ -247,13 +247,14 @@
       </svg>
       <h2 id="titolo-natura" class="natura__titolo">Un gesto anche per la natura</h2>
       <div class="natura__testo">
-        <p>La natura mi sta a cuore da sempre. Per questo, per ogni persona che entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
-        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>, e vi racconto com’è andata, con foto e numeri.</p>
+        <p>La natura mi sta a cuore da sempre. Così, ogni volta che una persona entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
+        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>. Ogni raccolta la pubblichiamo insieme, sui nostri profili, con foto e numeri.</p>
       </div>
-      <a class="natura__logo" href="https://www.instagram.com/10ksteps4future/" target="_blank" rel="noopener">
-        <img src="../assets/img/10ksteps4future.png" alt="10ksteps4future" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()">
-        <span>10ksteps4future</span>
-      </a>
+      <!-- Niente link: chi legge resta sulla pagina. La verifica sono i post pubblicati insieme. -->
+      <div class="natura__logo">
+        <img src="../assets/img/10ksteps4future.png" alt="" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()">
+        <span>In collaborazione con 10ksteps4future</span>
+      </div>
       <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
       <p class="natura__raccolti" data-raccolti-box hidden>Finora raccolti insieme: <strong data-raccolti></strong></p>
     </div>
@@ -263,6 +264,7 @@
   <section id="scegli" class="scegli chiaro" aria-labelledby="titolo-scegli">
     <div class="p-colonna">
       <h2 id="titolo-scegli" class="scegli__titolo">Entra nel percorso</h2>
+      <p class="scegli__sotto">e diventa una Meravigliosa Creatura.</p>
       <div class="offerta">
         <p class="offerta__creature" data-solo-creature hidden>Prezzo riservato alle Meravigliose Creature<span data-creature-scadenza><br>fino a <span data-creature-fino></span></span></p>
         <p class="offerta__nome">Il percorso Ritual Touch</p>
@@ -277,7 +279,7 @@
           <li>Il rituale della schiena, da donare e da ricevere</li>
           <li>Il rituale prima di dormire, guidato dalla mia voce</li>
           <li>Parole che accompagnano, via email</li>
-          <li>Una chiamata con me, per le prime 10 persone</li>
+          <li>Una chiamata con me, per le prime 10 persone che lasciano il numero</li>
           <li><span data-mozziconi>10</span> mozziconi raccolti da terra, per la natura</li>
           <li>Accesso senza scadenza</li>
         </ul>
