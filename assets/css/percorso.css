@@ -15,11 +15,14 @@
 .da-definire { padding: 0 4px; border-radius: 4px; background-color: var(--da-completare); color: var(--verde); }
 
 /* ---------- 1. Apertura ---------- */
-.p-assaggio { max-width: 30em; font-size: 14px; line-height: 1.45; color: var(--testo-3-scuro); }
+.p-assaggio { max-width: 30em; font-size: 15px; line-height: 1.5; color: var(--testo-2-scuro); }
 .p-azioni { display: grid; justify-items: center; gap: 14px; width: 100%; }
 .p-fatti { max-width: 22em; font-size: 16px; line-height: 1.5; color: var(--testo-2-scuro); }
 .p-azioni__pulsante { width: 100%; max-width: 360px; }
 .p-azioni__link { font-size: 15px; color: var(--beige); }
+
+.respiro--beige, .natura--beige { background-color: var(--beige); }
+.respiro--beige .respiro__anello { background: radial-gradient(circle, rgba(242, 236, 223, 0.9), rgba(242, 236, 223, 0) 70%); }
 
 /* ---------- 2. Il respiro: l'unico momento animato della pagina ---------- */
 .respiro { display: grid; justify-items: center; padding: 80px 24px 72px; text-align: center; }
@@ -45,7 +48,7 @@
 @keyframes respiro { 0%, 100% { transform: scale(0.62); } 50% { transform: scale(1); } }
 @keyframes respiro-dentro { 0%, 40% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes respiro-fuori { 0%, 42% { opacity: 0; } 52%, 90% { opacity: 1; } 100% { opacity: 0; } }
-.respiro__invito { margin-top: 20px; font-size: 15px; color: var(--testo-3-chiaro); }
+.respiro__invito { margin-top: 20px; font-size: 17px; color: var(--testo-2-chiaro); }
 .respiro__titolo { margin-top: 56px; font-size: 36px; line-height: 1.08; }
 .respiro__frasi { display: grid; gap: 22px; max-width: 24em; margin-top: 28px; }
 .respiro__frasi li {
@@ -80,13 +83,13 @@
   width: 7px; height: 7px; border-radius: 50%; background-color: var(--oro);
 }
 .inpiu__lista strong { font-weight: 500; color: var(--verde); }
-.contenuto__nota { margin-top: 28px; font-size: 16px; font-style: italic; text-align: center; color: var(--testo-2-chiaro); }
+.contenuto__nota { margin-top: 28px; font-size: 17px; font-style: italic; text-align: center; color: var(--testo-2-chiaro); }
 .p-cta { display: flex; width: 100%; max-width: 360px; margin: 18px auto 0; }
 
 /* ---------- 5. Il metodo: il filo d'oro ---------- */
 .metodo { padding: 80px 0; }
 .metodo__titolo { font-size: 36px; line-height: 1.08; }
-.metodo__sotto { margin-top: 12px; font-size: 17px; line-height: 1.6; color: var(--testo-2-scuro); }
+.metodo__sotto { margin-top: 12px; font-size: 17px; line-height: 1.6; color: var(--testo-2-chiaro); }
 .filo { position: relative; margin: 40px 0 0; padding: 0 0 0 36px; list-style: none; }
 .filo::before {
   content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 1px;
@@ -96,12 +99,12 @@
 .filo li:last-child { padding-bottom: 0; }
 .filo li::before {
   content: ""; position: absolute; left: -36px; top: 8px; width: 15px; height: 15px;
-  border: 1px solid var(--oro); border-radius: 50%; background-color: var(--verde);
+  border: 1.5px solid var(--oro-etichetta); border-radius: 50%; background-color: var(--avorio);
 }
 /* Il primo e l'ultimo nodo sono pieni: il rituale comincia e finisce nella centratura */
-.filo li:first-child::before, .filo li:last-child::before { background-color: var(--oro); }
-.filo h3 { font-weight: 500; font-size: 27px; line-height: 1.15; }
-.filo p { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--testo-2-scuro); }
+.filo li:first-child::before, .filo li:last-child::before { background-color: var(--oro); border-color: var(--oro); }
+.filo h3 { font-weight: 600; font-size: 27px; line-height: 1.15; color: var(--verde); }
+.filo p { margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--testo-2-chiaro); }
 
 /* ---------- 6. Natura ---------- */
 .natura { padding: 80px 24px; }
@@ -120,7 +123,7 @@
   font-family: var(--font-titoli); font-weight: 600; font-size: 52px; line-height: 1; color: var(--oro-etichetta);
 }
 .natura__sotto { margin-top: 10px; font-size: 17px; color: var(--testo-2-chiaro); }
-.natura .p-testo { max-width: 28em; margin: 14px auto 0; font-size: 16px; line-height: 1.6; color: var(--testo-2-chiaro); }
+.natura .p-testo { max-width: 28em; margin: 14px auto 0; font-size: 17px; line-height: 1.6; color: var(--testo-2-chiaro); }
 .natura__raccolti { margin-top: 18px; font-size: 17px; color: var(--verde); }
 .natura__frase {
   margin-top: 26px; font-family: var(--font-titoli); font-style: italic; font-weight: 500;
@@ -154,17 +157,17 @@
   display: grid; gap: 10px; width: 100%; margin-top: 26px; padding-top: 22px;
   border-top: 1px solid rgba(19, 42, 36, 0.15); text-align: left;
 }
-.offerta__lista li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; color: var(--testo-2-chiaro); }
+.offerta__lista li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: var(--testo-2-chiaro); }
 .offerta__lista li::before {
   content: ""; position: absolute; left: 2px; top: 0.3em; width: 12px; height: 7px;
   border-left: 2px solid var(--oro-etichetta); border-bottom: 2px solid var(--oro-etichetta); transform: rotate(-45deg);
 }
 .offerta__pulsante { width: 100%; margin-top: 28px; }
 .pulsante--attesa { opacity: 0.6; cursor: default; }
-.offerta__sicuro { margin-top: 12px; font-size: 14px; color: var(--testo-3-chiaro); }
+.offerta__sicuro { margin-top: 12px; font-size: 15px; color: var(--testo-3-chiaro); }
 .scegli__nota {
   max-width: 34em; margin: 24px auto 0; font-size: 13px; line-height: 1.5;
-  text-align: center; color: var(--testo-3-scuro); opacity: 0.8;
+  text-align: center; color: var(--testo-2-scuro);
 }
 
 /* ---------- 8. Chiusura ---------- */
