@@ -66,9 +66,6 @@
                srcset="../assets/img/andrea-copertina-480.webp 480w, ../assets/img/andrea-copertina-648.webp 648w"
                sizes="(min-width: 900px) 560px, calc(100vw - 48px)"
                width="648" height="810" alt="" fetchpriority="high" decoding="async">
-          <div class="video__testi">
-            <p class="video__titolo">Un assaggio del rituale del piede</p>
-          </div>
           <p class="video__avviso" data-video-avviso>Il video arriva tra pochi giorni.</p>
           <button type="button" class="video__play" data-video-play aria-label="Guarda l’assaggio" hidden>
             <span class="video__anello" aria-hidden="true">
@@ -80,7 +77,6 @@
       </div>
       <div class="p-azioni">
         <p class="p-fatti">10 rituali di 15–20 minuti, con accesso senza scadenza.</p>
-        <a class="p-natura-cenno" href="#natura">E per ogni persona che entra, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</a>
         <a class="pulsante pulsante--oro p-azioni__pulsante" href="#scegli">Entra nel percorso</a>
         <a class="p-azioni__link" href="#contenuto">Scopri cosa trovi dentro</a>
       </div>
@@ -228,22 +224,21 @@
   </section>
 
   <!-- ========== 6. PER LA NATURA ==========
-       Sezione di risalto: il numero grande, poi la storia di Andrea. -->
+       Poco testo, nella voce di Andrea. Il logo dell'associazione compare
+       quando c'è il file assets/img/10ksteps4future.png (finché manca, si legge il nome). -->
   <section id="natura" class="natura scuro" aria-labelledby="titolo-natura">
     <div class="p-colonna natura__box">
-      <h2 id="titolo-natura" class="natura__titolo">Per te, per chi vuoi bene <em>e per la natura.</em></h2>
-      <p class="natura__numero" aria-hidden="true" data-mozziconi>10</p>
-      <p class="natura__cosa"><span class="solo-lettori"><span data-mozziconi>10</span> </span>mozziconi raccolti da terra per ogni persona che entra nel percorso.</p>
-      <p class="natura__con">Insieme a <a href="https://www.instagram.com/10ksteps4future/" target="_blank" rel="noopener">10ksteps4future</a>.</p>
-      <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
-      <p class="natura__raccolti" data-raccolti-box hidden>Finora raccolti: <strong data-raccolti></strong></p>
-
-      <div class="natura__storia">
-        <p>Da tanto tempo sogno di aiutare le persone e, insieme, la natura. Chi mi segue da un po’ lo sa. Ci avevo già provato con un altro progetto, che non si è realizzato.</p>
-        <p>Poi la vita mi ha fatto incontrare, quasi per caso, la persona dietro <span class="natura__nome">10ksteps4future</span>. Solo dopo, con Ritual Touch, ho capito perché.</p>
-        <p>Un mese dopo l’apertura vado a raccogliere i mozziconi con l’associazione, e condivido con le Meravigliose Creature foto, luoghi e numeri.</p>
+      <h2 id="titolo-natura" class="natura__titolo">Un gesto anche per la natura</h2>
+      <div class="natura__testo">
+        <p>La natura mi sta a cuore da sempre. Per questo, per ogni persona che entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
+        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>, e vi racconto com’è andata, con foto e numeri.</p>
       </div>
-      <p class="natura__frase">Prenderti cura di te, di chi vuoi bene e della natura.<br>Oggi, finalmente, è possibile.</p>
+      <a class="natura__logo" href="https://www.instagram.com/10ksteps4future/" target="_blank" rel="noopener">
+        <img src="../assets/img/10ksteps4future.png" alt="10ksteps4future" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()">
+        <span>10ksteps4future</span>
+      </a>
+      <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
+      <p class="natura__raccolti" data-raccolti-box hidden>Finora raccolti insieme: <strong data-raccolti></strong></p>
     </div>
   </section>
 
@@ -266,7 +261,7 @@
           <li>Il rituale prima di dormire, guidato dalla mia voce</li>
           <li>Parole che accompagnano, via email</li>
           <li>Una chiamata con me, per le prime 10 persone</li>
-          <li class="offerta__natura"><span data-mozziconi>10</span> mozziconi raccolti da terra, per la natura</li>
+          <li><span data-mozziconi>10</span> mozziconi raccolti da terra, per la natura</li>
           <li>Accesso senza scadenza</li>
         </ul>
         <a class="pulsante pulsante--oro offerta__pulsante" data-checkout href="#">Entra nel percorso</a>

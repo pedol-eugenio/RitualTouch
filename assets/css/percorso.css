@@ -106,45 +106,30 @@
 .filo h3 { font-weight: 600; font-size: 27px; line-height: 1.15; color: var(--verde); }
 .filo p { margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--testo-2-chiaro); }
 
-/* ---------- 6. Natura: la sezione di risalto ---------- */
+/* ---------- 6. Natura: poco testo, tanto spazio ---------- */
 .natura {
-  padding: 88px 24px;
-  background: radial-gradient(90% 60% at 50% 30%, rgba(201, 166, 107, 0.2), transparent 70%), var(--verde);
+  padding: 96px 24px;
+  background: radial-gradient(90% 60% at 50% 40%, rgba(201, 166, 107, 0.16), transparent 70%), var(--verde);
 }
-.natura__box { text-align: center; }
+.natura__box { display: grid; justify-items: center; text-align: center; }
 .natura__titolo { font-size: 34px; line-height: 1.12; color: var(--avorio); }
-.natura__titolo em { display: block; font-style: italic; color: var(--oro); }
-/* Il numero è il protagonista */
-.natura__numero {
-  margin-top: 28px;
-  font-family: var(--font-titoli); font-weight: 500;
-  font-size: 160px; line-height: 0.9; color: var(--oro);
+.natura__testo {
+  display: grid; gap: 14px; max-width: 26em; margin-top: 24px;
+  font-family: var(--font-titoli); font-style: italic; font-weight: 500;
+  font-size: 23px; line-height: 1.45; color: var(--avorio);
 }
-.natura__cosa {
-  max-width: 18em; margin: 12px auto 0;
-  font-family: var(--font-titoli); font-weight: 500;
-  font-size: 27px; line-height: 1.25; color: var(--avorio);
+.natura__testo [data-mozziconi], .natura__nome { font-family: var(--font-testo); font-style: normal; font-size: 0.82em; }
+.natura__logo {
+  display: grid; justify-items: center; gap: 10px; margin-top: 36px;
+  font-size: 15px; color: var(--testo-2-scuro); text-decoration: none;
 }
-.natura__con { margin-top: 14px; font-size: 17px; color: var(--testo-2-scuro); }
-.natura__con a { color: var(--oro); font-weight: 500; }
+.natura__logo img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background-color: var(--avorio); }
+@media (hover: hover) { .natura__logo:hover span { text-decoration: underline; } }
 .natura__raccolti {
-  display: inline-block; margin-top: 22px; padding: 10px 20px;
+  margin-top: 24px; padding: 10px 20px;
   border: 1px solid var(--oro); border-radius: 999px;
   font-size: 17px; color: var(--avorio);
 }
-.natura__storia {
-  display: grid; gap: 16px; max-width: 30em; margin: 44px auto 0; padding-top: 40px;
-  border-top: 1px solid rgba(201, 166, 107, 0.4);
-  font-family: var(--font-titoli); font-style: italic; font-weight: 500;
-  font-size: 22px; line-height: 1.45; color: var(--avorio);
-}
-.natura__frase {
-  margin-top: 32px; font-family: var(--font-titoli); font-style: italic; font-weight: 500;
-  font-size: 25px; line-height: 1.35; color: var(--oro);
-}
-/* Accenno nell'apertura e voce evidenziata nel prezzo */
-.p-natura-cenno { font-size: 15px; line-height: 1.45; color: var(--oro); text-decoration-color: rgba(201, 166, 107, 0.5); }
-.offerta__natura { font-weight: 500; color: var(--verde) !important; }
 
 /* ---------- 7. Prezzo ---------- */
 .scegli { padding: 80px 0; background-color: var(--beige); }
@@ -210,14 +195,9 @@
   .momenti { grid-template-columns: 1fr 1fr; gap: 40px; }
   .filo h3 { font-size: 32px; }
   .natura { padding-top: 128px; padding-bottom: 128px; }
-  .natura__titolo { font-size: 48px; }
-  .natura__numero { font-size: 220px; }
-  .natura__cosa { font-size: 32px; }
-  .natura__storia { font-size: 25px; }
+  .natura__titolo { font-size: 46px; }
+  .natura__testo { font-size: 27px; }
   .scegli__titolo { font-size: 52px; }
   .p-pausa { margin-top: 96px; }
 }
 
-/* Il numero grande è in Inter: le cifre di Cormorant sono «antiche» e il 10 sembrava «IO» */
-.natura__numero { font-family: var(--font-testo); font-weight: 400; letter-spacing: -0.05em; }
-.natura__nome { font-family: var(--font-testo); font-style: normal; font-size: 0.8em; }
