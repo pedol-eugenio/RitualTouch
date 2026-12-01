@@ -399,7 +399,8 @@
   function preparaPulsanteFisso() {
     var pulsante = document.querySelector("[data-cta-fissa]");
     var arrivo = document.getElementById("inizio");
-    var iscrizione = document.getElementById("iscrizione");
+    // Nella pagina del percorso il pulsante porta al riquadro del prezzo
+    var iscrizione = document.getElementById("iscrizione") || document.getElementById("scegli");
     var barra = document.querySelector(".barra");
     if (!pulsante || !arrivo || !iscrizione) return;
 

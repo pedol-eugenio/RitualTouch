@@ -59,10 +59,11 @@ window.RITUAL_TOUCH_FAQ = [
 /* ---------- Da qui in giù non serve modificare niente ---------- */
 (function () {
   "use strict";
-  var domande = window.RITUAL_TOUCH_FAQ || [];
   var contenitori = document.querySelectorAll("[data-faq]");
 
   [].forEach.call(contenitori, function (contenitore, n) {
+    // data-faq-elenco sceglie un altro elenco (es. le domande della pagina /percorso)
+    var domande = window[contenitore.getAttribute("data-faq-elenco") || "RITUAL_TOUCH_FAQ"] || [];
     var livello = contenitore.getAttribute("data-faq-livello") === "2" ? "h2" : "h3";
     var soloHome = contenitore.hasAttribute("data-faq-home");
     var elenco = soloHome ? domande.filter(function (d) { return d.inHome; }) : domande;
