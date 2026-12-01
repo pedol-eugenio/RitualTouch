@@ -56,6 +56,10 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
     risposta: "Sì. Il rituale della schiena è pensato per essere donato a una persona cara, e potete scambiarvi i ruoli. Anche gli altri rituali si possono vivere insieme, ognuno su di sé, nello stesso momento."
   },
   {
+    domanda: "Come funziona la raccolta dei mozziconi?",
+    risposta: "Per ogni persona che entra nel percorso raccolgo 10 mozziconi da terra, insieme a 10ksteps4future. Un mese dopo l’apertura andiamo a raccoglierli e condivido con le Meravigliose Creature foto, luoghi e numeri, poi aggiorno il totale su questa pagina."
+  },
+  {
     domanda: "È un trattamento per dolori o problemi di salute?",
     risposta: "No. I rituali sono esperienze di benessere e presenza: non sono una terapia e non sostituiscono trattamenti o indicazioni mediche. Se hai dolori, una patologia o sei in gravidanza, chiedi prima al tuo medico se i gesti proposti sono adatti a te. E durante il rituale ascolta sempre il tuo corpo: se qualcosa non ti fa stare bene, fermati."
   }
