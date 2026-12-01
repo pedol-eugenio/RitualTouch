@@ -399,8 +399,9 @@
   function preparaPulsanteFisso() {
     var pulsante = document.querySelector("[data-cta-fissa]");
     var arrivo = document.getElementById("inizio");
-    // Nella pagina del percorso il pulsante porta al riquadro del prezzo
-    var iscrizione = document.getElementById("iscrizione") || document.getElementById("scegli");
+    // Nella pagina del percorso il pulsante porta al riquadro visibile: iscrizione o prezzo
+    var iscrizione = ["iscrizione", "scegli"].map(function (id) { return document.getElementById(id); })
+      .filter(function (el) { return el && window.getComputedStyle(el).display !== "none"; })[0];
     var barra = document.querySelector(".barra");
     if (!pulsante || !arrivo || !iscrizione) return;
 

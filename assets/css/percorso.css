@@ -11,6 +11,9 @@
 
 .p-colonna { max-width: calc(var(--colonna) + 48px); margin: 0 auto; padding: 0 24px; }
 
+/* Due fasi: prima del lancio (attesa) e dal lancio (vendita) */
+.fase-attesa .solo-vendita, .fase-vendita .solo-attesa { display: none !important; }
+
 /* Parti ancora da decidere (il prezzo): evidenziate finché sono vuote */
 .da-definire { padding: 0 4px; border-radius: 4px; background-color: var(--da-completare); color: var(--verde); }
 
@@ -140,14 +143,13 @@
 .filo p { margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--testo-2-chiaro); }
 
 /* ---------- 6. Natura: una cornice sottile, un germoglio, poco testo ---------- */
-.natura {
-  padding: 72px 16px;
-  background: radial-gradient(80% 50% at 50% 35%, rgba(201, 166, 107, 0.18), transparent 70%), var(--verde);
-}
+.natura { padding: 0 16px 72px; background-color: var(--avorio); }
 .natura__box {
   display: grid; justify-items: center; max-width: 720px; margin: 0 auto;
-  padding: 48px 24px 44px;
+  padding: 52px 24px 44px;
   border: 1px solid rgba(201, 166, 107, 0.45); border-radius: 32px;
+  background: radial-gradient(80% 50% at 50% 30%, rgba(201, 166, 107, 0.2), transparent 70%), var(--verde);
+  color: var(--avorio);
   text-align: center;
 }
 .natura__germoglio {
@@ -228,13 +230,14 @@
   .respiro__titolo { font-size: 48px; }
   .respiro__frasi li { font-size: 30px; }
 
-  .contenuto, .metodo, .scegli, .natura { padding-top: 112px; padding-bottom: 112px; }
+  .contenuto, .metodo, .scegli { padding-top: 112px; padding-bottom: 112px; }
   .contenuto__titolo, .metodo__titolo { font-size: 48px; }
   .gruppo { padding: 34px 34px 30px; }
   .gruppo__zone { grid-template-columns: repeat(4, 1fr); }
   .gruppo__zone li { font-size: 21px; }
   .filo h3 { font-size: 32px; }
-  .natura { padding-top: 128px; padding-bottom: 128px; }
+  .natura { padding-bottom: 112px; }
+  .natura__box { padding: 72px 56px 56px; }
   .natura__titolo { font-size: 46px; }
   .natura__testo { font-size: 27px; }
   .scegli__titolo { font-size: 52px; }
