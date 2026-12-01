@@ -199,7 +199,7 @@ section h2 em {
 }
 .gruppo > p:not(.gruppo__quanti) {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--testo-2-chiaro);
 }
@@ -224,29 +224,37 @@ section h2 em {
   text-align: center;
   color: var(--testo-2-chiaro);
 }
-.inpiu__etichetta {
-  margin-top: 40px;
-}
 .inpiu {
+  margin-top: 32px;
+  padding: 24px 22px;
+  border: 1px solid rgba(201, 166, 107, 0.55);
+  border-radius: 20px;
+}
+.inpiu__lista {
   display: grid;
-  gap: 12px;
+  gap: 14px;
   margin-top: 14px;
 }
-.inpiu__voce {
-  padding: 18px 20px;
-  border: 1px solid rgba(201, 166, 107, 0.55);
-  border-radius: 16px;
-}
-.inpiu__voce h3 {
-  font-weight: 600;
-  font-size: 22px;
-  line-height: 1.2;
-}
-.inpiu__voce p {
-  margin-top: 4px;
-  font-size: 16px;
+.inpiu__lista li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--testo-2-chiaro);
+}
+.inpiu__lista li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--oro);
+}
+.inpiu__lista strong {
+  font-weight: 500;
+  color: var(--verde);
 }
 .p-cta {
   display: flex;
@@ -315,15 +323,38 @@ section h2 em {
   color: var(--verde);
 }
 .natura__numero {
-  margin-top: 22px;
+  margin-top: 28px;
   font-family: var(--font-titoli);
   font-weight: 600;
   font-size: 44px;
   line-height: 1;
   color: var(--oro-etichetta);
 }
-.natura__numero + .p-testo {
+.natura__storia {
+  display: grid;
+  gap: 14px;
+  max-width: 32em;
+  margin: 22px auto 0;
+  font-family: var(--font-titoli);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--verde);
+}
+.natura__storia a {
+  font-style: normal;
+  font-family: var(--font-testo);
+  font-size: 0.8em;
+}
+.natura__numero {
+  padding-top: 26px;
+  border-top: 1px solid rgba(201, 166, 107, 0.45);
+}
+.natura__sotto {
   margin-top: 8px;
+  font-size: 17px;
+  color: var(--testo-2-chiaro);
 }
 .natura a {
   color: var(--verde);
@@ -489,9 +520,6 @@ section h2 em {
   .prove {
     padding-top: 104px;
     padding-bottom: 104px;
-  }
-  .inpiu {
-    grid-template-columns: repeat(3, 1fr);
   }
   .p-colonna--larga {
     max-width: 1000px;
