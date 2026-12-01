@@ -31,7 +31,7 @@ window.RITUAL_TOUCH_FAQ = [
   {
     inHome: true,
     domanda: "Quando apre il percorso?",
-    risposta: "La data non è ancora fissata. Le Meravigliose Creature la sapranno prima di chiunque altro, e nelle prime 48 ore dall’apertura avranno un prezzo riservato."
+    risposta: "La data non è ancora fissata. Le Meravigliose Creature lo sapranno via email un giorno prima di tutti. Il percorso apre con un prezzo di lancio che dura 48 ore per tutti: chi è tra le Meravigliose Creature ha un giorno in più, quindi 72 ore."
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",

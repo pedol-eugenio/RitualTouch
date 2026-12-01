@@ -7,14 +7,15 @@
   PREZZO / CHECKOUT
     Il prezzo pieno (solo il numero, es. "97") e il link del checkout
     di Systeme.io per quel prezzo.
-    Finché CHECKOUT è vuoto, il pulsante dice «In apertura a breve».
+    Finché il checkout è vuoto, il pulsante dice «In apertura a breve».
 
-  PREZZO_CREATURE / CHECKOUT_CREATURE / CREATURE_FINO_AL
-    Il prezzo riservato alle Meravigliose Creature, il suo checkout
-    e la scadenza da mostrare (es. "giovedì 14 gennaio, ore 21").
-    Compare solo a chi apre il link ritualtouch.it/percorso?per=creature
-    Quando le 48 ore finiscono, svuota CHECKOUT_CREATURE: chi riapre
-    il link vede di nuovo il prezzo pieno.
+  PREZZO_LANCIO / CHECKOUT_LANCIO / LANCIO_FINO_AL
+    Il prezzo di lancio, il suo checkout e la scadenza da mostrare
+    (es. "giovedì 14 gennaio, ore 21"). Vale per tutti.
+    Giorno 1: lo mandi via email alle Meravigliose Creature.
+    Giorni 2 e 3: lo annunci a tutti.
+    Alla scadenza: svuota CHECKOUT_LANCIO qui E disattiva su Systeme.io
+    la pagina di pagamento del prezzo di lancio.
 
   MOZZICONI_PER_PERSONA
     Quanti mozziconi raccogli per ogni persona che entra.
@@ -26,9 +27,9 @@
 window.RITUAL_TOUCH_PERCORSO = {
   PREZZO: "",
   CHECKOUT: "",
-  PREZZO_CREATURE: "",
-  CHECKOUT_CREATURE: "",
-  CREATURE_FINO_AL: "",
+  PREZZO_LANCIO: "",
+  CHECKOUT_LANCIO: "",
+  LANCIO_FINO_AL: "",
   MOZZICONI_PER_PERSONA: "10",
   MOZZICONI_RACCOLTI: ""
 };
@@ -72,9 +73,10 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   function v(x) { return String(x || "").trim(); }
 
   function avvia() {
-    var creature = /[?&]per=creature\b/.test(location.search) && v(c.CHECKOUT_CREATURE) && v(c.PREZZO_CREATURE);
-    var prezzo = creature ? v(c.PREZZO_CREATURE) : v(c.PREZZO);
-    var checkout = creature ? v(c.CHECKOUT_CREATURE) : v(c.CHECKOUT);
+    // Prezzo di lancio: vale per tutti finché c'è il suo checkout
+    var lancio = Boolean(v(c.CHECKOUT_LANCIO) && v(c.PREZZO_LANCIO));
+    var prezzo = lancio ? v(c.PREZZO_LANCIO) : v(c.PREZZO);
+    var checkout = lancio ? v(c.CHECKOUT_LANCIO) : v(c.CHECKOUT);
 
     function scrivi(selettore, testo) {
       [].forEach.call(document.querySelectorAll(selettore), function (el) {
@@ -91,14 +93,13 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
       [].forEach.call(document.querySelectorAll("[data-raccolti-box]"), function (el) { el.hidden = false; });
     }
 
-    // Prezzo riservato: mostra anche il prezzo pieno barrato e la scadenza
-    if (creature) {
-      document.documentElement.classList.add("prezzo-creature");
+    // Prezzo di lancio: mostra la scadenza e il prezzo pieno che verrà dopo (senza barrarlo)
+    if (lancio) {
       scrivi("[data-prezzo-pieno]", v(c.PREZZO));
-      scrivi("[data-creature-fino]", v(c.CREATURE_FINO_AL));
-      [].forEach.call(document.querySelectorAll("[data-solo-creature]"), function (el) { el.hidden = false; });
+      scrivi("[data-lancio-fino]", v(c.LANCIO_FINO_AL));
+      [].forEach.call(document.querySelectorAll("[data-solo-lancio]"), function (el) { el.hidden = false; });
       if (!v(c.PREZZO)) [].forEach.call(document.querySelectorAll("[data-prezzo-pieno-box]"), function (el) { el.hidden = true; });
-      if (!v(c.CREATURE_FINO_AL)) [].forEach.call(document.querySelectorAll("[data-creature-scadenza]"), function (el) { el.hidden = true; });
+      if (!v(c.LANCIO_FINO_AL)) [].forEach.call(document.querySelectorAll("[data-lancio-scadenza]"), function (el) { el.hidden = true; });
     }
 
     [].forEach.call(document.querySelectorAll("[data-checkout]"), function (el) {
