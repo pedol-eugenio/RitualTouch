@@ -275,3 +275,30 @@
   text-align: center; font-size: 16px; line-height: 1.55; color: var(--testo-2-chiaro);
 }
 .scegli__prima a { color: var(--verde); font-weight: 500; }
+
+/* Se desideri… e l'invito a continuare */
+.riconosci__frasi li + li::before { display: none; }
+.riconosci__frasi { gap: 14px; }
+.riconosci__continua {
+  display: grid; justify-items: center; gap: 14px; margin-top: 36px;
+  font-family: var(--font-titoli); font-style: italic; font-weight: 500;
+  font-size: 22px; line-height: 1.35; color: var(--oro-etichetta); text-decoration: none;
+}
+.riconosci__continua .arrivo__cerchio { border-color: var(--oro-etichetta); }
+.riconosci__continua .arrivo__freccia { border-color: var(--oro-etichetta); }
+.pausa .respiro__cerchio { margin: 0 auto 4px; }
+.pausa .respiro__invito { text-align: center; margin-bottom: 18px; }
+/* Il cerchio dentro la pausa, che è su fondo verde */
+.pausa .respiro__cerchio { width: 140px; height: 140px; }
+.pausa .respiro__parole { color: var(--oro); }
+.pausa .respiro__anello { background: radial-gradient(circle, rgba(201, 166, 107, 0.18), rgba(201, 166, 107, 0) 70%); }
+.pausa .respiro__secondi i { background-color: rgba(201, 166, 107, 0.25); }
+.pausa .respiro__invito { margin-top: 14px; margin-bottom: 26px; color: var(--avorio); }
+@keyframes secondo-1-scuro { 0% { background-color: var(--oro); } }
+@media (prefers-reduced-motion: no-preference) {
+  .pausa .respiro__secondi i:nth-child(1) { animation-name: secondo-1-scuro; }
+  .pausa .respiro__secondi i:nth-child(2) { animation-name: secondo-2-scuro; }
+  .pausa .respiro__secondi i:nth-child(3) { animation-name: secondo-3-scuro; }
+}
+@keyframes secondo-2-scuro { 0% { background-color: rgba(201, 166, 107, 0.25); } 33.33% { background-color: var(--oro); } }
+@keyframes secondo-3-scuro { 0% { background-color: rgba(201, 166, 107, 0.25); } 66.66% { background-color: var(--oro); } }
