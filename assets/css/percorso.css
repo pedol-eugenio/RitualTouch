@@ -264,3 +264,14 @@
   .riconosci { padding: 112px 0; }
   .riconosci__risposta { font-size: 32px; }
 }
+
+/* Confronto con i trattamenti e «prova prima di scegliere» */
+.scegli__confronto {
+  max-width: 30em; margin: 20px auto 0; text-align: center;
+  font-size: 17px; line-height: 1.6; color: var(--verde);
+}
+.scegli__prima {
+  display: grid; gap: 8px; max-width: 30em; margin: 28px auto 0;
+  text-align: center; font-size: 16px; line-height: 1.55; color: var(--testo-2-chiaro);
+}
+.scegli__prima a { color: var(--verde); font-weight: 500; }

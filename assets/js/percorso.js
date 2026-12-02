@@ -31,9 +31,9 @@
 */
 window.RITUAL_TOUCH_PERCORSO = {
   FASE: "attesa",
-  PREZZO: "",
+  PREZZO: "127",
   CHECKOUT: "",
-  PREZZO_LANCIO: "",
+  PREZZO_LANCIO: "97",
   CHECKOUT_LANCIO: "",
   LANCIO_FINO_AL: "",
   MOZZICONI_PER_PERSONA: "10",
