@@ -302,3 +302,37 @@
 }
 @keyframes secondo-2-scuro { 0% { background-color: rgba(201, 166, 107, 0.25); } 33.33% { background-color: var(--oro); } }
 @keyframes secondo-3-scuro { 0% { background-color: rgba(201, 166, 107, 0.25); } 66.66% { background-color: var(--oro); } }
+
+/* ---------- Un gesto anche per la natura: sezione chiara, come le altre ---------- */
+.gesto { padding: 80px 0; background-color: var(--avorio); }
+.gesto__griglia { display: grid; gap: 32px; }
+.gesto__titolo { display: grid; justify-items: start; gap: 14px; font-size: 34px; line-height: 1.1; color: var(--verde); }
+.gesto__germoglio {
+  flex: none; width: 44px; height: 44px;
+  fill: none; stroke: var(--oro-etichetta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.gesto__testo p { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--testo-2-chiaro); }
+.gesto__testo strong { font-weight: 500; color: var(--verde); }
+.gesto__raccolti {
+  display: inline-block; padding: 8px 16px; border: 1px solid var(--oro); border-radius: 999px;
+}
+/* La collaborazione: logo con lo sfondo trasparente */
+.gesto__insieme {
+  display: flex; align-items: center; gap: 16px;
+  padding-top: 24px; border-top: 1px solid rgba(201, 166, 107, 0.5);
+}
+.gesto__insieme img { width: 72px; height: 72px; }
+.gesto__insieme p { font-size: 15px; line-height: 1.45; color: var(--testo-2-chiaro); }
+.gesto__insieme span { font-weight: 500; color: var(--verde); }
+@media (min-width: 760px) {
+  .gesto { padding: 112px 0; }
+  .p-colonna.gesto__griglia { max-width: 1000px; }
+  .gesto__griglia { grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center; }
+  .gesto__titolo { font-size: 46px; }
+  .gesto__germoglio { width: 56px; height: 56px; }
+  .gesto__insieme {
+    flex-direction: column; text-align: center;
+    padding: 0 0 0 48px; border-top: 0; border-left: 1px solid rgba(201, 166, 107, 0.5);
+  }
+  .gesto__insieme img { width: 120px; height: 120px; }
+}

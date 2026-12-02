@@ -31,7 +31,7 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/percorso.css?v=10">
+  <link rel="stylesheet" href="../assets/css/percorso.css?v=12">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
   <script src="../assets/js/config.js"></script>
@@ -246,27 +246,29 @@
   </section>
 
   <!-- ========== 6. PER LA NATURA ==========
-       Poco testo, nella voce di Andrea. Il logo dell'associazione compare
-       quando c'è il file assets/img/10ksteps4future.png (finché manca, si legge il nome). -->
-  <section id="natura" class="natura chiaro" aria-labelledby="titolo-natura">
-    <div class="natura__box">
-      <svg class="natura__germoglio" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M32 58V30" />
-        <path d="M32 36C32 26 24 19 12 19c0 11 8 17 20 17Z" />
-        <path d="M32 30c0-12 9-20 22-20 0 13-9 20-22 20Z" />
-      </svg>
-      <h2 id="titolo-natura" class="natura__titolo">Un gesto anche per la natura</h2>
-      <div class="natura__testo">
-        <p>La natura mi sta a cuore da sempre. Così, ogni volta che una persona entra nel percorso, raccolgo <span data-mozziconi>10</span> mozziconi da terra.</p>
-        <p>Lo faccio insieme a <span class="natura__nome">10ksteps4future</span>. Ogni raccolta la pubblico sul mio profilo, con foto e numeri.</p>
+       Sezione chiara, allineata a sinistra come le altre: testo a sinistra,
+       collaborazione a destra (sotto, da telefono). -->
+  <section id="natura" class="gesto chiaro" aria-labelledby="titolo-natura">
+    <div class="p-colonna gesto__griglia">
+      <div class="gesto__testo">
+        <h2 id="titolo-natura" class="gesto__titolo">
+          <svg class="gesto__germoglio" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path d="M32 58V30" />
+            <path d="M32 36C32 26 24 19 12 19c0 11 8 17 20 17Z" />
+            <path d="M32 30c0-12 9-20 22-20 0 13-9 20-22 20Z" />
+          </svg>
+          Un gesto anche per la natura
+        </h2>
+        <p>La natura mi sta a cuore da sempre. Così, ogni volta che una persona entra nel percorso, raccolgo <strong><span data-mozziconi>10</span> mozziconi</strong> da terra.</p>
+        <p>Ogni raccolta la pubblico sul mio profilo, con foto e numeri.</p>
+        <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
+        <p class="gesto__raccolti" data-raccolti-box hidden>Finora raccolti insieme: <strong data-raccolti></strong></p>
       </div>
-      <!-- Niente link: chi legge resta sulla pagina. La verifica sono i post pubblicati insieme. -->
-      <div class="natura__logo">
+      <!-- Niente link: chi legge resta sulla pagina -->
+      <div class="gesto__insieme">
         <img src="../assets/img/10ksteps4future.webp" alt="Logo di 10ksteps4future" width="120" height="120" loading="lazy" decoding="async">
-        <span>In collaborazione con 10ksteps4future</span>
+        <p>In collaborazione con<br><span>10ksteps4future</span></p>
       </div>
-      <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
-      <p class="natura__raccolti" data-raccolti-box hidden>Finora raccolti insieme: <strong data-raccolti></strong></p>
     </div>
   </section>
 
