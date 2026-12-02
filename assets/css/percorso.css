@@ -244,3 +244,23 @@
   .p-pausa { margin-top: 96px; }
 }
 
+
+/* ---------- Home unita: dopo il video, ti riconosci ---------- */
+.respiro__domanda { max-width: 12em; font-size: 36px; line-height: 1.1; margin-bottom: 32px; }
+.p-azioni__nota { max-width: 24em; font-size: 15px; line-height: 1.5; color: var(--testo-2-scuro); }
+.p-prosegui { margin-top: 8px; }
+.riconosci { padding: 80px 0; background-color: var(--beige); text-align: center; }
+.riconosci__titolo { font-size: 36px; line-height: 1.08; }
+.riconosci__frasi { margin: 28px auto 0; }
+.riconosci__risposta {
+  margin-top: 36px; font-family: var(--font-titoli); font-weight: 600;
+  font-size: 26px; line-height: 1.2; color: var(--verde);
+}
+.metodo--beige { background-color: var(--beige); }
+.metodo--beige .filo li::before { background-color: var(--beige); }
+.metodo--beige .filo li:first-child::before, .metodo--beige .filo li:last-child::before { background-color: var(--oro); }
+@media (min-width: 760px) {
+  .respiro__domanda, .riconosci__titolo { font-size: 48px; }
+  .riconosci { padding: 112px 0; }
+  .riconosci__risposta { font-size: 32px; }
+}

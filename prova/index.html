@@ -31,7 +31,7 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/percorso.css?v=5">
+  <link rel="stylesheet" href="../assets/css/percorso.css?v=6">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
   <script src="../assets/js/config.js"></script>
@@ -53,9 +53,9 @@
   <!-- ========== 1. APERTURA ========== -->
   <section id="inizio" class="arrivo scuro p-arrivo" aria-labelledby="titolo-arrivo">
     <div class="arrivo__griglia">
-      <p class="etichetta arrivo__etichetta">Il percorso Ritual Touch</p>
-      <h1 id="titolo-arrivo" class="arrivo__titolo">Il tuo momento, <em>ogni volta che vuoi.</em></h1>
-      <p class="arrivo__sotto">10 rituali guidati di 15–20 minuti per sentirti bene nel tuo corpo, svegliarti con calma e donare il contatto a chi vuoi bene.</p>
+      <p class="etichetta arrivo__etichetta">In arrivo</p>
+      <h1 id="titolo-arrivo" class="arrivo__titolo">Prenditi cura di te <em>e di chi vuoi bene.</em></h1>
+      <p class="arrivo__sotto">Un percorso di 10 rituali guidati in video, da vivere a casa: per sentirti bene nel tuo corpo, svegliarti con calma e donare il contatto a chi vuoi bene.</p>
       <div class="arrivo__media">
         <div class="video" data-video>
           <!-- Per ora un assaggio del rituale del piede: va sostituito con il video di presentazione del percorso -->
@@ -81,14 +81,17 @@
       </div>
       <div class="p-azioni">
         <a class="pulsante pulsante--oro p-azioni__pulsante" href="#iscrizione" data-entra>Voglio esserci</a>
-        <a class="p-azioni__link" href="#contenuto">Scopri cosa trovi dentro</a>
+        <p class="p-azioni__nota solo-attesa">Il percorso apre presto. Chi entra nelle Meravigliose Creature lo riceve un giorno prima di tutti.</p>
+        <a class="arrivo__prosegui p-prosegui" href="#corpo"><span class="arrivo__prosegui-testo">Se ti risuona dentro, continua:<br>il resto è per te.</span><span class="arrivo__cerchio" aria-hidden="true"><span class="arrivo__freccia"></span></span></a>
       </div>
     </div>
   </section>
 
-  <!-- ========== 2. UN RESPIRO, POI: TI RICONOSCI? ==========
-       Il cerchio d'oro respira come nei rituali: 3 secondi dentro, 3 trattieni, 3 fuori: è la centratura della pagina. -->
-  <section id="riconosci" class="respiro chiaro respiro--beige" aria-labelledby="titolo-riconosci">
+  <!-- ========== 2. DOPO IL VIDEO: COME TI SENTI ==========
+       È il primo pensiero di chi ha appena provato il rituale.
+       Il cerchio d'oro respira come nei rituali: 3 secondi dentro, 3 trattieni, 3 fuori. -->
+  <section id="corpo" class="respiro chiaro" aria-labelledby="titolo-corpo">
+    <h2 id="titolo-corpo" class="respiro__domanda">Come si sente il tuo corpo, adesso?</h2>
     <div class="respiro__cerchio" aria-hidden="true">
       <span class="respiro__anello"></span>
       <span class="respiro__parole"><span class="respiro__dentro">Inspira</span><span class="respiro__trattieni">Trattieni</span><span class="respiro__fuori">Espira</span></span>
@@ -96,16 +99,23 @@
       <span class="respiro__secondi"><i></i><i></i><i></i></span>
     </div>
     <p class="respiro__invito">Rallenta. Respira. Sei qui.</p>
-    <h2 id="titolo-riconosci" class="respiro__titolo">Forse ti riconosci.</h2>
-    <ul class="respiro__frasi">
-      <li data-dissolvenza>Vorresti prenderti cura di te, ma non sai da dove cominciare.</li>
-      <li data-dissolvenza>Vorresti sentire più vicine le persone a cui vuoi bene.</li>
-      <li data-dissolvenza>Le giornate partono di corsa e finiscono stanche.</li>
-    </ul>
-    <p class="respiro__risposta" data-dissolvenza>Ritual Touch nasce per questo.</p>
+    <p class="respiro__risposta">Quello del video è un assaggio. Sta arrivando il percorso completo.</p>
   </section>
 
-  <!-- ========== 3. COSA TROVI NEL PERCORSO ==========
+  <!-- ========== 3. TI RICONOSCI? ========== -->
+  <section id="riconosci" class="riconosci chiaro" aria-labelledby="titolo-riconosci">
+    <div class="p-colonna">
+      <h2 id="titolo-riconosci" class="riconosci__titolo">Forse ti riconosci.</h2>
+      <ul class="respiro__frasi riconosci__frasi">
+        <li data-dissolvenza>Vorresti prenderti cura di te, ma non sai da dove cominciare.</li>
+        <li data-dissolvenza>Vorresti sentire più vicine le persone a cui vuoi bene.</li>
+        <li data-dissolvenza>Le giornate partono di corsa e finiscono stanche.</li>
+      </ul>
+      <p class="riconosci__risposta" data-dissolvenza>Ritual Touch nasce per questo.</p>
+    </div>
+  </section>
+
+  <!-- ========== 4. COSA TROVI NEL PERCORSO ==========
        Le parti del corpo sono scritte in grande: il corpo stesso fa da indice. -->
   <section id="contenuto" class="contenuto chiaro" aria-labelledby="titolo-contenuto">
     <div class="p-colonna">
@@ -160,7 +170,24 @@
     </div>
   </section>
 
-  <!-- ========== 4. CHI SONO E CHI L’HA PROVATO (come nella home) ========== -->
+  <!-- ========== 5. IL METODO ==========
+       Un filo d'oro unisce i sei momenti, come nel rituale. -->
+  <section id="metodo" class="metodo chiaro metodo--beige" aria-labelledby="titolo-metodo">
+    <div class="p-colonna">
+      <h2 id="titolo-metodo" class="metodo__titolo">Come si svolge ogni rituale</h2>
+      <p class="metodo__sotto">Sempre lo stesso filo.</p>
+      <ol class="filo">
+        <li><h3>Centratura</h3><p>Ti fermi, respiri, arrivi nel momento.</p></li>
+        <li><h3>Consapevolezza</h3><p>Ascolti la zona prima di iniziare.</p></li>
+        <li><h3>Stretching</h3><p>Quando serve, un allungamento delicato.</p></li>
+        <li><h3>Trattamento senza olio</h3><p>Digitopressione e manovre a secco.</p></li>
+        <li><h3>Massaggio con olio</h3><p>Il gesto si fa fluido e avvolgente.</p></li>
+        <li><h3>Centratura e gratificazione</h3><p>Torni al respiro e senti cosa è cambiato.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== 6. CHI SONO E CHI L’HA PROVATO ========== -->
   <section id="andrea" class="andrea scuro-2" aria-labelledby="titolo-andrea">
     <div class="andrea__griglia">
       <div class="andrea__foto">
@@ -172,8 +199,8 @@
       </div>
       <h2 id="titolo-andrea" class="andrea__titolo">Sono Andrea.</h2>
       <div class="andrea__testo">
-        <p data-dissolvenza>Massaggiatore professionista e massoterapista MCB. Da oltre 8 anni lavoro a domicilio, nelle case delle persone: più di 2.300 trattamenti.</p>
-        <p data-dissolvenza>In questo percorso ho messo quello che le mie mani hanno imparato, reso semplice perché tu possa viverlo a casa.</p>
+        <p data-dissolvenza>Massaggiatore professionista e massoterapista MCB. Da oltre 8 anni lavoro a domicilio, nelle case delle persone: più di 2.300 trattamenti. Ogni volta vedo quanto un momento di cura cambi il modo in cui una persona si sente.</p>
+        <p data-dissolvenza>Credo che il contatto sia uno dei modi più semplici per tornare presenti, con sé e con le persone a cui si vuole bene.<br>Ritual Touch nasce da qui.</p>
         <div class="prima-di">
           <p class="etichetta prima-di__etichetta">Il mio lavoro</p>
           <div class="prima-di__numeri">
@@ -187,6 +214,15 @@
             </div>
           </div>
           <p class="prima-di__frase">Per anni sono andato io dalle persone.<br>Ora anche il rituale arriva da te.</p>
+        </div>
+        <!-- Restano nascoste finché in config.js CITAZIONI_APPROVATE è false -->
+        <div class="messaggi" data-citazioni hidden>
+          <p class="etichetta">Dai vostri messaggi</p>
+          <blockquote class="messaggi__principale"><p>«Non è solo per quello che dici, ma per come lo dici.»</p></blockquote>
+          <div class="messaggi__coppia">
+            <blockquote><p>«Ogni volta che vedo una tua storia mi sento serena.»</p></blockquote>
+            <blockquote><p>«Perché metti pace in me.»</p></blockquote>
+          </div>
         </div>
       </div>
     </div>
@@ -223,24 +259,7 @@
     </div>
   </section>
 
-  <!-- ========== 5. IL METODO ==========
-       Un filo d'oro unisce i sei momenti, come nel rituale. -->
-  <section id="metodo" class="metodo chiaro" aria-labelledby="titolo-metodo">
-    <div class="p-colonna">
-      <h2 id="titolo-metodo" class="metodo__titolo">Come si svolge ogni rituale</h2>
-      <p class="metodo__sotto">Sempre lo stesso filo.</p>
-      <ol class="filo">
-        <li><h3>Centratura</h3><p>Ti fermi, respiri, arrivi nel momento.</p></li>
-        <li><h3>Consapevolezza</h3><p>Ascolti la zona prima di iniziare.</p></li>
-        <li><h3>Stretching</h3><p>Quando serve, un allungamento delicato.</p></li>
-        <li><h3>Trattamento senza olio</h3><p>Digitopressione e manovre a secco.</p></li>
-        <li><h3>Massaggio con olio</h3><p>Il gesto si fa fluido e avvolgente.</p></li>
-        <li><h3>Centratura e gratificazione</h3><p>Torni al respiro e senti cosa è cambiato.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ========== 6. PER LA NATURA ==========
+  <!-- ========== 7. PER LA NATURA ==========
        Poco testo, nella voce di Andrea. Il logo dell'associazione compare
        quando c'è il file assets/img/10ksteps4future.png (finché manca, si legge il nome). -->
   <section id="natura" class="natura chiaro" aria-labelledby="titolo-natura">
@@ -265,7 +284,7 @@
     </div>
   </section>
 
-  <!-- ========== 7a. ISCRIZIONE (prima del lancio) ==========
+  <!-- ========== 8a. ISCRIZIONE (prima del lancio) ==========
        Lo stesso modulo della lista d'attesa: stesso Kit, stesso benvenuto. -->
   <section id="iscrizione" class="iscrizione scuro solo-attesa" aria-labelledby="titolo-iscrizione">
     <div class="iscrizione__colonna">
@@ -345,7 +364,7 @@
   </section>
 
 
-  <!-- ========== 7b. PREZZO (dal lancio) ========== -->
+  <!-- ========== 8b. PREZZO (dal lancio) ========== -->
   <section id="scegli" class="scegli chiaro solo-vendita" aria-labelledby="titolo-scegli">
     <div class="p-colonna">
       <h2 id="titolo-scegli" class="scegli__titolo">Entra nel percorso</h2>
@@ -375,20 +394,23 @@
     </div>
   </section>
 
-  <!-- ========== 8. DOMANDE E CHIUSURA ========== -->
+  <!-- ========== 9. DOMANDE E CHIUSURA ========== -->
   <section id="faq" class="chiusura chiaro" aria-labelledby="titolo-faq">
+    <div class="pausa" data-dissolvenza>
+      <span class="pausa__linea" aria-hidden="true"></span>
+      <p class="pausa__titolo">Prendersi cura di sé <em>non è un altro compito.</em></p>
+      <p class="pausa__testo">La testa corre tra quello che è stato e quello che sarà. Pochi minuti e un gesto semplice bastano per tornare qui.</p>
+      <p class="pausa__frase">Non devi farlo perfettamente.<br>Concediti solo il momento.</p>
+      <a class="pausa__pulsante" href="#iscrizione" data-entra>Voglio esserci</a>
+      <p class="pausa__nota">I rituali sono esperienze di benessere e non sostituiscono trattamenti o indicazioni mediche.</p>
+    </div>
+
     <div class="faq">
       <p class="etichetta">Domande frequenti</p>
       <h2 id="titolo-faq">Quello che forse ti stai chiedendo.</h2>
       <div class="domande solo-attesa" data-faq data-faq-elenco="RITUAL_TOUCH_FAQ_ATTESA"></div>
       <div class="domande solo-vendita" data-faq data-faq-elenco="RITUAL_TOUCH_FAQ_PERCORSO"></div>
-    </div>
-
-    <div class="pausa p-pausa" data-dissolvenza>
-      <span class="pausa__linea" aria-hidden="true"></span>
-      <p class="pausa__titolo">Volersi bene <em>non è un altro compito.</em></p>
-      <p class="pausa__frase">Non devi farlo perfettamente.<br>Concediti solo il momento.</p>
-      <a class="pausa__pulsante" href="#iscrizione" data-entra>Voglio esserci</a>
+      <a class="faq__tutte" href="/faq/">Tutte le domande</a>
     </div>
 
     <div class="contatto">
