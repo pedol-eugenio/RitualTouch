@@ -336,3 +336,36 @@
   }
   .gesto__insieme img { width: 120px; height: 120px; }
 }
+
+/* ---------- Se desideri… : una frase che si legge di seguito ---------- */
+.desideri { padding: 72px 24px; background-color: var(--beige); }
+.desideri__colonna { max-width: 30rem; margin: 0 auto; }
+.desideri__titolo { font-size: 34px; line-height: 1.1; color: var(--verde); }
+.desideri__lista { display: grid; gap: 12px; margin-top: 22px; }
+.desideri__lista li {
+  position: relative; padding: 16px 18px 16px 48px;
+  border-radius: 16px; background-color: var(--avorio);
+  font-size: 18px; line-height: 1.45; color: var(--verde);
+}
+/* Un segno di spunta d'oro: è un risultato che la persona vuole */
+.desideri__lista li::before {
+  content: ""; position: absolute; left: 20px; top: 1.2em;
+  width: 12px; height: 7px;
+  border-left: 2px solid var(--oro-etichetta); border-bottom: 2px solid var(--oro-etichetta);
+  transform: rotate(-45deg);
+}
+.desideri__risposta {
+  margin-top: 28px; font-family: var(--font-titoli); font-weight: 600;
+  font-size: 32px; line-height: 1.15; color: var(--verde);
+}
+.desideri__continua {
+  display: flex; align-items: center; gap: 14px; margin-top: 18px;
+  font-size: 17px; color: var(--oro-etichetta); text-decoration: none;
+}
+.desideri__continua .arrivo__cerchio { flex: none; border-color: var(--oro-etichetta); }
+.desideri__continua .arrivo__freccia { border-color: var(--oro-etichetta); }
+@media (min-width: 760px) {
+  .desideri { padding: 112px 24px; }
+  .desideri__titolo { font-size: 46px; }
+  .desideri__risposta { font-size: 40px; }
+}
