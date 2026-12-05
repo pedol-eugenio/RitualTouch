@@ -340,6 +340,7 @@
           // Kit a volte mette in «quarantena» un'iscrizione (per esempio dopo molti invii
           // dallo stesso indirizzo) e chiede una verifica: si apre la sua pagina, poi torna su /grazie.
           if (json.status === "quarantined" && json.url) {
+            ricorda();
             window.location.href = json.url;
             return;
           }
@@ -364,6 +365,15 @@
       try {
         dati = JSON.parse(window.localStorage.getItem(CHIAVE) || "null");
       } catch (e) {}
+      // Arrivo da Kit dopo la verifica o dopo l'invio classico (?iscritto=1):
+      // si resta sulla home e compare il messaggio del primo passo, come dopo un'iscrizione normale.
+      if (/[?&]iscritto=1\b/.test(window.location.search)) {
+        try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+        var nomeCampo = document.getElementById("nome");
+        if (nomeCampo && dati && dati.nome) nomeCampo.value = dati.nome;
+        mostraRiuscito();
+        return;
+      }
       if (!dati) return;
       var riuscito = document.querySelector("[data-riuscito]");
       if (!riuscito) return;
