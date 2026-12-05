@@ -374,3 +374,13 @@
 .offerta__prezzo { font-family: var(--font-testo); font-weight: 400; letter-spacing: -0.03em; font-size: 52px; }
 .offerta__valuta { font-size: 30px; }
 .riuscito__nota a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Icone dei social dopo l'iscrizione */
+.social { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+.social__icona {
+  display: grid; place-items: center; width: 52px; height: 52px;
+  border: 1px solid rgba(201, 166, 107, 0.6); border-radius: 50%; color: var(--oro);
+}
+.social__icona svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.social__icona svg .pieno { fill: currentColor; stroke: none; }
+@media (hover: hover) { .social__icona:hover { background-color: rgba(201, 166, 107, 0.12); } }
