@@ -69,7 +69,7 @@
         imagesrcset="assets/img/andrea-copertina-480.webp 480w, assets/img/andrea-copertina-648.webp 648w"
         imagesizes="(min-width: 900px) 480px, calc(100vw - 48px)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/percorso.css?v=18">
+  <link rel="stylesheet" href="assets/css/percorso.css?v=19">
   <!-- Il video di YouTube si prepara subito: apriamo prima la strada ai suoi server -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -377,17 +377,24 @@
 
       <!-- Compare al posto del modulo appena l'iscrizione è partita -->
       <div class="riuscito" data-riuscito hidden tabindex="-1" aria-live="polite">
-        <img class="riuscito__simbolo" src="assets/img/simbolo-oro.svg" alt="" width="44" height="53">
+        <div class="riuscito__luce" aria-hidden="true">
+          <img class="riuscito__simbolo" src="assets/img/simbolo-oro.svg" alt="" width="44" height="53">
+        </div>
         <p class="riuscito__titolo">È bello averti qui<span data-riuscito-nome></span>.</p>
-        <p class="riuscito__testo">Ogni tanto ti scriverò via email e, il giorno dell’apertura, riceverai il tuo codice. Intanto ci vediamo su Instagram:</p>
-        <!-- Icone dei social. Per aggiungere Facebook: copia un <a> e metti l'indirizzo della pagina -->
+        <p class="riuscito__passo">Hai fatto il primo passo<br>verso più tempo per te e per chi vuoi bene.</p>
+        <!-- Il percorso che inizia: il primo punto è acceso, gli altri arriveranno -->
+        <ol class="cammino">
+          <li class="cammino__tappa cammino__tappa--oggi"><span class="cammino__quando">Oggi</span><span class="cammino__cosa">Sei tra le Meravigliose Creature</span></li>
+          <li class="cammino__tappa"><span class="cammino__quando">Nelle prossime settimane</span><span class="cammino__cosa">Ti scrivo via email, a tu per tu</span></li>
+          <li class="cammino__tappa"><span class="cammino__quando">Il giorno dell’apertura</span><span class="cammino__cosa">Ricevi il tuo codice per il prezzo di lancio</span></li>
+        </ol>
+        <p class="riuscito__testo">Intanto ci vediamo su Instagram:</p>
         <nav class="social" aria-label="Ritual Touch sui social">
           <a class="social__icona" href="https://www.instagram.com/ritualtouch.official/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="pieno"/></svg>
           </a>
         </nav>
       </div>
-
     </div>
   </section>
 

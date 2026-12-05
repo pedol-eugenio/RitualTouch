@@ -384,3 +384,53 @@
 .social__icona svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .social__icona svg .pieno { fill: currentColor; stroke: none; }
 @media (hover: hover) { .social__icona:hover { background-color: rgba(201, 166, 107, 0.12); } }
+
+/* ---------- Dopo l'iscrizione: il primo passo ---------- */
+.riuscito { gap: 14px; padding: 36px 22px 30px; background: radial-gradient(90% 60% at 50% 0%, rgba(201, 166, 107, 0.16), transparent 70%); }
+.riuscito__luce { position: relative; display: grid; place-items: center; width: 88px; height: 88px; }
+.riuscito__luce::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(201, 166, 107, 0.6);
+  background: radial-gradient(circle, rgba(201, 166, 107, 0.25), transparent 70%);
+}
+.riuscito__titolo { margin-top: 6px; font-size: 32px; }
+.riuscito__passo {
+  font-family: var(--font-titoli); font-style: italic; font-weight: 500;
+  font-size: 22px; line-height: 1.35; color: var(--oro);
+}
+/* Il cammino: tre tappe, la prima accesa */
+.cammino { position: relative; display: grid; gap: 18px; width: 100%; max-width: 22rem; margin: 14px 0 8px; padding-left: 30px; text-align: left; }
+.cammino::before {
+  content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px;
+  background: linear-gradient(var(--oro), rgba(201, 166, 107, 0.25));
+}
+.cammino__tappa { position: relative; display: grid; gap: 2px; }
+.cammino__tappa::before {
+  content: ""; position: absolute; left: -30px; top: 4px; width: 15px; height: 15px; box-sizing: border-box;
+  border: 1px solid rgba(201, 166, 107, 0.6); border-radius: 50%; background-color: var(--verde);
+}
+.cammino__tappa--oggi::before { border-color: var(--oro); background-color: var(--oro); box-shadow: 0 0 0 5px rgba(201, 166, 107, 0.18); }
+.cammino__quando { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oro); }
+.cammino__cosa { font-size: 16px; line-height: 1.4; color: var(--avorio); }
+.cammino__tappa:not(.cammino__tappa--oggi) .cammino__cosa { color: var(--testo-2-scuro); }
+.riuscito__testo { margin-top: 6px; }
+
+/* Un solo momento di movimento: la luce si accende e le tappe compaiono */
+@media (prefers-reduced-motion: no-preference) {
+  .riuscito--arrivato .riuscito__luce::before { animation: luce-accesa 1.6s ease-out both; }
+  .riuscito--arrivato .riuscito__simbolo { animation: simbolo-arriva 0.9s ease-out both; }
+  .riuscito--arrivato .riuscito__titolo,
+  .riuscito--arrivato .riuscito__passo,
+  .riuscito--arrivato .cammino__tappa,
+  .riuscito--arrivato .riuscito__testo,
+  .riuscito--arrivato .social { animation: compare 0.7s ease-out both; }
+  .riuscito--arrivato .riuscito__titolo { animation-delay: 0.2s; }
+  .riuscito--arrivato .riuscito__passo { animation-delay: 0.45s; }
+  .riuscito--arrivato .cammino__tappa:nth-child(1) { animation-delay: 0.8s; }
+  .riuscito--arrivato .cammino__tappa:nth-child(2) { animation-delay: 1s; }
+  .riuscito--arrivato .cammino__tappa:nth-child(3) { animation-delay: 1.2s; }
+  .riuscito--arrivato .riuscito__testo, .riuscito--arrivato .social { animation-delay: 1.45s; }
+}
+@keyframes luce-accesa { 0% { transform: scale(0.4); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes simbolo-arriva { 0% { transform: translateY(6px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes compare { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }

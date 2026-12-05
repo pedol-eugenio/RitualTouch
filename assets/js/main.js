@@ -367,17 +367,21 @@
       var campoNome = riuscito.querySelector("[data-riuscito-nome]");
       var valore = nome ? nome.value.trim().split(/\s+/)[0] : "";
       if (campoNome && valore) campoNome.textContent = ", " + valore;
+      // Tutto resta fermo: il messaggio compare dove la persona stava guardando
+      // (il pulsante), senza far scorrere la pagina.
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      var punto = (pulsante || modulo).getBoundingClientRect().top;
       modulo.hidden = true;
       var sotto = document.querySelector("[data-prima-iscrizione]");
       if (sotto) sotto.hidden = true;
       var titoloIscrizione = document.getElementById("titolo-iscrizione");
       if (titoloIscrizione) titoloIscrizione.hidden = true;
       riuscito.hidden = false;
-      // Scorre solo se il messaggio non è già davanti agli occhi
+      var alto = window.innerHeight || 0;
       var r = riuscito.getBoundingClientRect();
-      if (r.top < 0 || r.top > (window.innerHeight || 0) * 0.5) {
-        riuscito.scrollIntoView({ behavior: "auto", block: "center" });
-      }
+      var voluto = Math.max(80, Math.min(punto - 160, alto - Math.min(r.height, alto - 100) - 20));
+      window.scrollBy({ top: r.top - voluto, left: 0, behavior: "instant" });
+      riuscito.classList.add("riuscito--arrivato");
       try {
         riuscito.focus({ preventScroll: true });
       } catch (e) {
