@@ -373,3 +373,4 @@
 /* Il prezzo in Inter: le cifre di Cormorant fanno sembrare l'1 una «I» */
 .offerta__prezzo { font-family: var(--font-testo); font-weight: 400; letter-spacing: -0.03em; font-size: 52px; }
 .offerta__valuta { font-size: 30px; }
+.riuscito__nota a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -42,7 +42,7 @@ window.RITUAL_TOUCH_FAQ_ATTESA = [
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
-    risposta: "No. Lasci nome ed email e ricevi le novità di Ritual Touch. Puoi uscire quando vuoi, con un clic."
+    risposta: "No. Lasci nome ed email e ricevi le novità di Ritual Touch, scritte da me."
   },
   {
     domanda: "Devo saper fare massaggi?",

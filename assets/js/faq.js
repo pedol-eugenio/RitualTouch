@@ -35,7 +35,7 @@ window.RITUAL_TOUCH_FAQ = [
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
-    risposta: "No, non costa nulla. Bastano nome ed email. Non c’è nessun obbligo di acquisto e puoi cancellarti in ogni momento con il link in fondo a ogni email."
+    risposta: "No, non costa nulla. Bastano nome ed email, e non c’è nessun obbligo di acquisto."
   },
   {
     domanda: "Cosa succede se lascio il numero di cellulare?",
