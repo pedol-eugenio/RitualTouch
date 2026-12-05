@@ -369,3 +369,7 @@
   .desideri__titolo { font-size: 46px; }
   .desideri__risposta { font-size: 40px; }
 }
+.offerta__codice { max-width: 22em; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--testo-2-chiaro); }
+/* Il prezzo in Inter: le cifre di Cormorant fanno sembrare l'1 una «I» */
+.offerta__prezzo { font-family: var(--font-testo); font-weight: 400; letter-spacing: -0.03em; font-size: 52px; }
+.offerta__valuta { font-size: 30px; }

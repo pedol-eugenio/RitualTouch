@@ -14,13 +14,10 @@
     di Systeme.io per quel prezzo.
     Finché il checkout è vuoto, il pulsante dice «In apertura a breve».
 
-  PREZZO_LANCIO / CHECKOUT_LANCIO / LANCIO_FINO_AL
-    Il prezzo di lancio, il suo checkout e la scadenza da mostrare
-    (es. "giovedì 14 gennaio, ore 21"). Vale per tutti.
-    Giorno 1: lo mandi via email alle Meravigliose Creature.
-    Giorni 2 e 3: lo annunci a tutti.
-    Alla scadenza: svuota CHECKOUT_LANCIO qui E disattiva su Systeme.io
-    la pagina di pagamento del prezzo di lancio.
+  IL CODICE SCONTO
+    Lo sconto non passa dal sito: è un codice creato su Systeme.io e mandato
+    via email, il giorno dell'apertura, a chi era iscritto prima.
+    Chi lo ha lo inserisce al pagamento.
 
   MOZZICONI_PER_PERSONA
     Quanti mozziconi raccogli per ogni persona che entra.
@@ -33,9 +30,6 @@ window.RITUAL_TOUCH_PERCORSO = {
   FASE: "attesa",
   PREZZO: "127",
   CHECKOUT: "",
-  PREZZO_LANCIO: "97",
-  CHECKOUT_LANCIO: "",
-  LANCIO_FINO_AL: "",
   MOZZICONI_PER_PERSONA: "10",
   MOZZICONI_RACCOLTI: ""
 };
@@ -44,7 +38,7 @@ window.RITUAL_TOUCH_PERCORSO = {
 window.RITUAL_TOUCH_FAQ_ATTESA = [
   {
     domanda: "Quando apre il percorso?",
-    risposta: "La data non è ancora fissata. Le Meravigliose Creature lo sapranno via email un giorno prima di tutti. Il percorso apre con un prezzo di lancio che dura 48 ore per tutti: chi è tra le Meravigliose Creature ha un giorno in più, quindi 72 ore."
+    risposta: "La data non è ancora fissata. Il giorno dell’apertura, chi è già tra le Meravigliose Creature riceve via email un codice sconto per il prezzo di lancio, da usare al momento dell’acquisto. Dopo l’apertura il codice non viene più inviato."
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
@@ -110,10 +104,8 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   document.documentElement.classList.add(vendita ? "fase-vendita" : "fase-attesa");
 
   function avvia() {
-    // Prezzo di lancio: vale per tutti finché c'è il suo checkout
-    var lancio = Boolean(v(c.CHECKOUT_LANCIO) && v(c.PREZZO_LANCIO));
-    var prezzo = lancio ? v(c.PREZZO_LANCIO) : v(c.PREZZO);
-    var checkout = lancio ? v(c.CHECKOUT_LANCIO) : v(c.CHECKOUT);
+    var prezzo = v(c.PREZZO);
+    var checkout = v(c.CHECKOUT);
 
     function scrivi(selettore, testo) {
       [].forEach.call(document.querySelectorAll(selettore), function (el) {
@@ -128,15 +120,6 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
     if (v(c.MOZZICONI_RACCOLTI)) {
       scrivi("[data-raccolti]", v(c.MOZZICONI_RACCOLTI));
       [].forEach.call(document.querySelectorAll("[data-raccolti-box]"), function (el) { el.hidden = false; });
-    }
-
-    // Prezzo di lancio: mostra la scadenza e il prezzo pieno che verrà dopo (senza barrarlo)
-    if (lancio) {
-      scrivi("[data-prezzo-pieno]", v(c.PREZZO));
-      scrivi("[data-lancio-fino]", v(c.LANCIO_FINO_AL));
-      [].forEach.call(document.querySelectorAll("[data-solo-lancio]"), function (el) { el.hidden = false; });
-      if (!v(c.PREZZO)) [].forEach.call(document.querySelectorAll("[data-prezzo-pieno-box]"), function (el) { el.hidden = true; });
-      if (!v(c.LANCIO_FINO_AL)) [].forEach.call(document.querySelectorAll("[data-lancio-scadenza]"), function (el) { el.hidden = true; });
     }
 
     // Pulsanti che cambiano con la fase
