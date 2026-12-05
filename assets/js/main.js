@@ -319,23 +319,24 @@
         pulsante.textContent = "Invio in corso…";
       }
 
-      // Invio istantaneo: il messaggio compare subito, l'iscrizione parte in sottofondo
-      // (keepalive: arriva a Kit anche se la persona apre WhatsApp un attimo dopo).
-      // Se Kit risponde con un errore, torna il modulo con un avviso.
+      // Invio istantaneo: il messaggio compare subito, l'iscrizione parte in sottofondo.
+      // Niente «keepalive»: su iPhone (Safari e browser di Instagram) faceva fallire l'invio.
+      // Se la richiesta non riesce a partire, si usa l'invio classico del modulo
+      // (Kit iscrive comunque e rimanda a /grazie). Il modulo torna solo se Kit dice di no.
       if (!window.fetch || !window.FormData) return;
       evento.preventDefault();
       var dati = new FormData(modulo);
       mostraRiuscito();
       window
-        .fetch(indirizzo, { method: "POST", body: dati, headers: { Accept: "application/json" }, keepalive: true })
+        .fetch(indirizzo, { method: "POST", body: dati, headers: { Accept: "application/json" } })
         .then(function (risposta) {
-          return risposta.ok ? risposta.json() : null;
+          return risposta.json().catch(function () { return null; });
         })
         .then(function (json) {
-          if (!json || json.status !== "success") tornaAlModulo();
+          if (json && json.status && json.status !== "success") tornaAlModulo();
         })
         .catch(function () {
-          tornaAlModulo();
+          modulo.submit();
         });
     });
 
