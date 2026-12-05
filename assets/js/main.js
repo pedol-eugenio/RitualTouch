@@ -333,7 +333,10 @@
           return risposta.json().catch(function () { return null; });
         })
         .then(function (json) {
-          if (!json || !json.status || json.status === "success") return;
+          if (!json || !json.status || json.status === "success") {
+            ricorda();
+            return;
+          }
           // Kit a volte mette in «quarantena» un'iscrizione (per esempio dopo molti invii
           // dallo stesso indirizzo) e chiede una verifica: si apre la sua pagina, poi torna su /grazie.
           if (json.status === "quarantined" && json.url) {
@@ -346,6 +349,44 @@
           modulo.submit();
         });
     });
+
+    // Chi si è già iscritto da questo telefono o computer, tornando, non rivede il modulo
+    // ma un saluto. Si salva solo il nome, e solo su questo dispositivo.
+    var CHIAVE = "ritualtouch_iscritto";
+    function ricorda() {
+      try {
+        var n = document.getElementById("nome");
+        window.localStorage.setItem(CHIAVE, JSON.stringify({ nome: n ? n.value.trim().split(/\s+/)[0] : "" }));
+      } catch (e) {}
+    }
+    function giaIscritto() {
+      var dati = null;
+      try {
+        dati = JSON.parse(window.localStorage.getItem(CHIAVE) || "null");
+      } catch (e) {}
+      if (!dati) return;
+      var riuscito = document.querySelector("[data-riuscito]");
+      if (!riuscito) return;
+      var titolo = riuscito.querySelector("[data-riuscito-titolo]");
+      var passo = riuscito.querySelector("[data-riuscito-passo]");
+      if (titolo) titolo.textContent = "Che bello rivederti" + (dati.nome ? ", " + dati.nome : "") + ".";
+      if (passo) passo.textContent = "Il primo passo l’hai già fatto.";
+      modulo.hidden = true;
+      var sotto = document.querySelector("[data-prima-iscrizione]");
+      if (sotto) sotto.hidden = true;
+      var titoloIscrizione = document.getElementById("titolo-iscrizione");
+      if (titoloIscrizione) titoloIscrizione.hidden = true;
+      riuscito.hidden = false;
+      var altro = riuscito.querySelector("[data-altra-email]");
+      if (altro) {
+        altro.hidden = false;
+        altro.addEventListener("click", function () {
+          try { window.localStorage.removeItem(CHIAVE); } catch (e) {}
+          window.location.reload();
+        });
+      }
+    }
+    giaIscritto();
 
     function tornaAlModulo() {
       var riuscito = document.querySelector("[data-riuscito]");

@@ -434,3 +434,4 @@
 @keyframes luce-accesa { 0% { transform: scale(0.4); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes simbolo-arriva { 0% { transform: translateY(6px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes compare { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.riuscito__altro { margin-top: 6px; padding: 6px 10px; background: none; border: 0; font: inherit; font-size: 14px; color: var(--testo-3-scuro); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
