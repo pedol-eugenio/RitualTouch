@@ -19,6 +19,26 @@
       "source": "/canale/",
       "destination": "https://www.instagram.com/ritualtouch.official/",
       "permanent": false
+    },
+    {
+      "source": "/prova",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/prova/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/percorso",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/percorso/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -49,42 +69,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/percorso/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/percorso",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/prova/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/prova",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     }
