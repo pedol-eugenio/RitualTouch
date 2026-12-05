@@ -42,10 +42,6 @@ window.RITUAL_TOUCH_FAQ = [
     risposta: "È facoltativo. Se lo lasci e sei tra le prime 10 persone a scegliere il percorso, ti chiamo io per conoscerti. Non lo uso per altro e non lo passo a nessuno."
   },
   {
-    domanda: "Cos’è il canale WhatsApp?",
-    risposta: "È il canale delle Meravigliose Creature: pubblico piccoli gesti di cura da provare subito. Scrivo solo io, poche volte. Nel canale nessuno vede il tuo numero, nemmeno io, e puoi uscire quando vuoi."
-  },
-  {
     domanda: "Cosa mi serve per vivere il rituale?",
     risposta: "Qualche minuto e un angolo dove nessuno ti disturbi: il divano, il letto, un tappeto. Abiti comodi aiutano. Se un rituale richiede qualcosa in più, per esempio un olio, lo trovi indicato all’inizio, così puoi prepararlo prima di cominciare."
   },
