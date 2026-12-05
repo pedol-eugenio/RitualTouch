@@ -333,7 +333,14 @@
           return risposta.json().catch(function () { return null; });
         })
         .then(function (json) {
-          if (json && json.status && json.status !== "success") tornaAlModulo();
+          if (!json || !json.status || json.status === "success") return;
+          // Kit a volte mette in «quarantena» un'iscrizione (per esempio dopo molti invii
+          // dallo stesso indirizzo) e chiede una verifica: si apre la sua pagina, poi torna su /grazie.
+          if (json.status === "quarantined" && json.url) {
+            window.location.href = json.url;
+            return;
+          }
+          tornaAlModulo();
         })
         .catch(function () {
           modulo.submit();
