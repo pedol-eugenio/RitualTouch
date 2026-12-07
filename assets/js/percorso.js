@@ -38,7 +38,7 @@ window.RITUAL_TOUCH_PERCORSO = {
 window.RITUAL_TOUCH_FAQ_ATTESA = [
   {
     domanda: "Quando apre il percorso?",
-    risposta: "La data non è ancora fissata. Il giorno dell’apertura, chi è già tra le Meravigliose Creature riceve via email un codice sconto per il prezzo di lancio, da usare al momento dell’acquisto. Dopo l’apertura il codice non viene più inviato."
+    risposta: "Nel 2027. Il giorno esatto è una sorpresa: chi è tra le Meravigliose Creature lo scopre prima di tutti e, quel giorno, riceve via email un codice sconto per il prezzo di lancio, da usare al momento dell’acquisto. Dopo l’apertura il codice non viene più inviato."
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
@@ -82,7 +82,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   },
   {
     domanda: "Posso viverlo con il partner o con una persona cara?",
-    risposta: "Sì. Due rituali sono pensati per essere donati a una persona cara: quello della schiena, da sdraiati, e quello per schiena e collo, da seduti. Potete scambiarvi i ruoli. Anche gli altri rituali si possono vivere insieme, ognuno su di sé, nello stesso momento."
+    risposta: "Sì. Due rituali sono pensati per essere donati a una persona cara: schiena da sdraiati, e schiena e collo da seduti. Potete scambiarvi i ruoli. Anche gli altri rituali si possono vivere insieme, ognuno su di sé, nello stesso momento."
   },
   {
     domanda: "Come funziona la raccolta dei mozziconi?",

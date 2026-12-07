@@ -31,7 +31,7 @@ window.RITUAL_TOUCH_FAQ = [
   {
     inHome: true,
     domanda: "Quando apre il percorso?",
-    risposta: "La data non è ancora fissata. Il giorno dell’apertura, chi è già tra le Meravigliose Creature riceve via email un codice sconto per il prezzo di lancio, da usare al momento dell’acquisto. Dopo l’apertura il codice non viene più inviato."
+    risposta: "Nel 2027. Il giorno esatto è una sorpresa: chi è tra le Meravigliose Creature lo scopre prima di tutti e, quel giorno, riceve via email un codice sconto per il prezzo di lancio, da usare al momento dell’acquisto. Dopo l’apertura il codice non viene più inviato."
   },
   {
     domanda: "Entrare nelle Meravigliose Creature costa qualcosa?",
