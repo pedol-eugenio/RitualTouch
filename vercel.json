@@ -39,6 +39,56 @@
       "source": "/percorso/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/piede",
+      "destination": "/?da=bio-andre",
+      "permanent": false
+    },
+    {
+      "source": "/piede/",
+      "destination": "/?da=bio-andre",
+      "permanent": false
+    },
+    {
+      "source": "/rituale",
+      "destination": "/?da=bio-rt",
+      "permanent": false
+    },
+    {
+      "source": "/rituale/",
+      "destination": "/?da=bio-rt",
+      "permanent": false
+    },
+    {
+      "source": "/qr",
+      "destination": "/?da=qr",
+      "permanent": false
+    },
+    {
+      "source": "/qr/",
+      "destination": "/?da=qr",
+      "permanent": false
+    },
+    {
+      "source": "/storia",
+      "destination": "/?da=storia",
+      "permanent": false
+    },
+    {
+      "source": "/storia/",
+      "destination": "/?da=storia",
+      "permanent": false
+    },
+    {
+      "source": "/dm",
+      "destination": "/?da=dm",
+      "permanent": false
+    },
+    {
+      "source": "/dm/",
+      "destination": "/?da=dm",
+      "permanent": false
     }
   ],
   "headers": [
