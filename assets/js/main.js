@@ -189,14 +189,25 @@
 
   /* ---------- Modulo d'iscrizione (Kit) ---------- */
 
+  /* Da dove arriva la persona: ?da=… (link corti /piede, /rituale, /qr, /storia, /dm)
+     oppure ?utm_source=…. Resta in memoria solo per questa visita. */
+  var CHIAVE_FONTE = "ritualtouch_fonte";
+
+  function pulisciFonte(valore) {
+    return (valore || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
+  }
+
   function leggiFonte() {
+    var valore = "";
     try {
-      var valore = new URLSearchParams(window.location.search).get("utm_source") || "";
-      valore = valore.toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
-      return valore || "diretto";
-    } catch (e) {
-      return "diretto";
-    }
+      var parametri = new URLSearchParams(window.location.search);
+      valore = pulisciFonte(parametri.get("da") || parametri.get("utm_source"));
+    } catch (e) {}
+    try {
+      if (valore) window.sessionStorage.setItem(CHIAVE_FONTE, valore);
+      else valore = pulisciFonte(window.sessionStorage.getItem(CHIAVE_FONTE));
+    } catch (e) {}
+    return valore || "diretto";
   }
 
   var messaggi = {
