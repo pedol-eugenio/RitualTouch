@@ -101,6 +101,8 @@
 .gruppo__zone {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px;
 }
+/* I due rituali «Con chi vuoi bene»: una colonna, perché i nomi sono più lunghi */
+.gruppo__zone--rituali { grid-template-columns: 1fr; }
 .gruppo__zone li {
   display: flex; align-items: center; min-height: 48px; padding: 8px 14px;
   border-radius: 14px; background-color: var(--avorio);
@@ -234,6 +236,7 @@
   .contenuto__titolo, .metodo__titolo { font-size: 48px; }
   .gruppo { padding: 34px 34px 30px; }
   .gruppo__zone { grid-template-columns: repeat(4, 1fr); }
+  .gruppo__zone--rituali { grid-template-columns: 1fr 1fr; }
   .gruppo__zone li { font-size: 21px; }
   .filo h3 { font-size: 32px; }
   .natura { padding-bottom: 112px; }

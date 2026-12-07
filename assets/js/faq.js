@@ -16,7 +16,7 @@ window.RITUAL_TOUCH_FAQ = [
   {
     inHome: true,
     domanda: "Cosa trovo nel percorso?",
-    risposta: "10 rituali guidati in video, da 15 a 20 minuti l’uno. Ti accompagno passo dopo passo con massaggio, digitopressione, stretching, respiro e consapevolezza. Ci sono rituali per prenderti cura di te, rituali da vivere in due con una persona cara e un rituale per il mattino. Puoi rivedere i video tutte le volte che vuoi."
+    risposta: "11 rituali guidati in video, da 15 a 20 minuti l’uno. Ti accompagno passo dopo passo con massaggio, digitopressione, stretching, respiro e consapevolezza. Ci sono rituali per prenderti cura di te, rituali da vivere in due con una persona cara e un rituale per il mattino. Puoi rivedere i video tutte le volte che vuoi."
   },
   {
     inHome: true,
