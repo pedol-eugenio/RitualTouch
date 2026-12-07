@@ -82,7 +82,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
   },
   {
     domanda: "Posso viverlo con il partner o con una persona cara?",
-    risposta: "Sì. Due rituali sono pensati per essere donati a una persona cara: quello della schiena e quello da seduti, per schiena e collo. Potete scambiarvi i ruoli. Anche gli altri rituali si possono vivere insieme, ognuno su di sé, nello stesso momento."
+    risposta: "Sì. Due rituali sono pensati per essere donati a una persona cara: quello della schiena, da sdraiati, e quello per schiena e collo, da seduti. Potete scambiarvi i ruoli. Anche gli altri rituali si possono vivere insieme, ognuno su di sé, nello stesso momento."
   },
   {
     domanda: "Come funziona la raccolta dei mozziconi?",
