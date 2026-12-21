@@ -85,3 +85,6 @@
 /* Rete di sicurezza: se il JavaScript non parte, l'apertura sparisce comunque */
 @keyframes apertura-sicura{to{visibility:hidden;opacity:0}}
 .apertura{animation:apertura-sicura .4s 3.6s forwards}
+/* «Chi sono» e testimonianze con lo stesso verde dell'iscrizione e del piè di pagina */
+.andrea{background-color:var(--verde)}
+.andrea__foto::after{background:linear-gradient(rgba(19,42,36,0),var(--verde))}
