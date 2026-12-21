@@ -70,14 +70,21 @@
         imagesizes="(min-width: 900px) 480px, calc(100vw - 48px)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/percorso.css?v=21">
+  <link rel="stylesheet" href="assets/css/home.css?v=1">
+  <script>
+    /* L'apertura con il nome si vede solo alla prima visita da questo dispositivo */
+    try { if (localStorage.getItem("ritualtouch_apertura_vista")) document.documentElement.classList.add("apertura-vista"); } catch (e) {}
+  </script>
   <!-- Il video di YouTube si prepara subito: apriamo prima la strada ai suoi server -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
   <script src="assets/js/config.js?v=2"></script>
-  <script src="assets/js/percorso.js?v=11"></script>
+  <script src="assets/js/percorso.js?v=12"></script>
   <script src="assets/js/faq.js?v=4" defer></script>
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/iscrizione-fine.js?v=1" defer></script>
+  <script src="assets/js/home.js?v=1" defer></script>
 </head>
 <body>
 <header class="barra barra--principale">
@@ -85,22 +92,43 @@
     <img src="assets/img/simbolo-oro.svg" alt="" width="20" height="24">
     <span class="barra__scritta">Ritual Touch</span>
   </a>
-  <a class="barra__cta" href="#iscrizione" data-entra>Voglio esserci</a>
+  <button type="button" class="barra__menu" data-menu-apri aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  </button>
 </header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__testa">
+    <span class="barra__logo"><img src="assets/img/simbolo-oro.svg" alt="" width="20" height="24"><span class="barra__scritta">Ritual Touch</span></span>
+    <button type="button" class="barra__menu" data-menu-chiudi aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="menu__voci" aria-label="Menu principale">
+    <a href="#inizio">Cos’è Ritual Touch</a>
+    <a href="#andrea">Chi sono</a>
+    <a href="#contenuto">Il percorso</a>
+    <a href="#faq">Domande frequenti</a>
+  </nav>
+  <a class="pulsante pulsante--oro menu__pulsante" href="#iscrizione">Pre-iscriviti al percorso</a>
+  <p class="menu__payoff">Il rituale ovunque tu sia.</p>
+</div>
+
+<div class="apertura" data-apertura aria-hidden="true">
+  <img src="assets/img/simbolo-oro.svg" alt="" width="56" height="67">
+  <p class="apertura__nome">Ritual Touch</p>
+  <p class="apertura__payoff">Il rituale ovunque tu sia.</p>
+</div>
 
 <main>
 
   <!-- ========== 1. APERTURA ========== -->
   <section id="inizio" class="arrivo scuro p-arrivo" aria-labelledby="titolo-arrivo">
     <div class="arrivo__griglia">
-      <p class="etichetta arrivo__etichetta">In arrivo</p>
-      <h1 id="titolo-arrivo" class="arrivo__titolo">Prenditi cura di te <em>e di chi vuoi bene.</em></h1>
-      <p class="arrivo__sotto">Il percorso di rituali guidati da vivere ovunque tu sia: per ritrovare calma nel tuo corpo e donare il contatto alle persone care.</p>
+            <h1 id="titolo-arrivo" class="arrivo__titolo">Prenditi cura di te <em>e di chi vuoi bene.</em></h1>
+      <p class="arrivo__sotto">Il percorso di rituali guidati in video. Gesti semplici di massaggio, da vivere in autonomia o con una persona cara. Ovunque tu sia.</p>
       <div class="arrivo__media">
         <div class="video" data-video>
           <!-- Per ora un assaggio del rituale del piede: va sostituito con il video di presentazione del percorso -->
           <script>(function(){var c=window.RITUAL_TOUCH_CONFIG||{},v=String(c.YOUTUBE_VIDEO_ID||"").trim(),m=/^[A-Za-z0-9_-]{11}$/.test(v)?[0,v]:v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);if(!m)return;var f=document.createElement("iframe");f.className="video__iframe";f.setAttribute("data-video-player","");f.onload=function(){f.setAttribute("data-caricato","")};f.src="https://www.youtube-nocookie.com/embed/"+m[1]+"?playsinline=1&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");f.setAttribute("allowfullscreen","");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.title="Video";var s=document.currentScript;s.parentNode.insertBefore(f,s)})();</script>
-          <p class="arrivo__frase">Prima di premere play: un respiro.</p>
           <img class="video__copertina"
                src="assets/img/andrea-copertina-648.webp"
                srcset="assets/img/andrea-copertina-480.webp 480w, assets/img/andrea-copertina-648.webp 648w"
@@ -117,10 +145,11 @@
             </span>
           </button>
         </div>
-        <p class="p-assaggio">Nel percorso troverai anche il rituale del piede completo.</p>
+        <p class="p-assaggio">Il percorso apre nel 2027. Pre-iscriviti: lo saprai prima di tutti.</p>
       </div>
       <div class="p-azioni">
-        <a class="pulsante pulsante--oro p-azioni__pulsante" href="#iscrizione" data-entra>Voglio esserci</a>
+        <a class="pulsante pulsante--oro p-azioni__pulsante" href="#iscrizione" data-entra data-testo-attesa="Pre-iscriviti al percorso">Pre-iscriviti al percorso</a>
+        <a class="p-chisono" href="#andrea">Scopri chi sono</a>
         <a class="arrivo__prosegui p-prosegui" href="#riconosci" aria-label="Continua"><span class="arrivo__cerchio" aria-hidden="true"><span class="arrivo__freccia"></span></span></a>
       </div>
     </div>
@@ -140,7 +169,79 @@
     </div>
   </section>
 
-  <!-- ========== 3. COSA TROVI NEL PERCORSO ==========
+  <!-- ========== 3. CHI SONO E CHI L’HA PROVATO ========== -->
+  <section id="andrea" class="andrea scuro-2" aria-labelledby="titolo-andrea">
+    <div class="andrea__griglia">
+      <div class="andrea__foto">
+        <img src="assets/img/andrea-ritratto-900.webp"
+             srcset="assets/img/andrea-ritratto-480.webp 480w, assets/img/andrea-ritratto-900.webp 900w"
+             sizes="(min-width: 900px) 608px, 100vw"
+             width="900" height="770" loading="lazy" decoding="async"
+             alt="Andrea Paracchini, fondatore di Ritual Touch">
+      </div>
+      <h2 id="titolo-andrea" class="andrea__titolo">Ho visto tante persone dimenticarsi di sé.</h2>
+      <div class="andrea__testo">
+        <p data-dissolvenza>In questi anni sono entrato in tante case. Ho visto persone stanche, che corrono tutto il giorno e si mettono sempre per ultime. E ho visto cosa cambia quando si concedono anche solo pochi minuti.</p>
+        <p data-dissolvenza>Sono Andrea, massaggiatore professionista e massoterapista MCB. Da oltre 8 anni lavoro a domicilio, nelle case delle persone: più di 2.300 trattamenti.</p>
+        <p data-dissolvenza>Credo che il contatto sia uno dei modi più semplici per tornare presenti, con sé e con le persone a cui si vuole bene.<br>Ritual Touch nasce da qui.</p>
+        <div class="prima-di">
+          <p class="etichetta prima-di__etichetta">Il mio lavoro</p>
+          <div class="prima-di__numeri">
+            <div class="prima-di__riquadro">
+              <p class="prima-di__numero">8+</p>
+              <p class="prima-di__testo">anni di trattamenti a domicilio</p>
+            </div>
+            <div class="prima-di__riquadro">
+              <p class="prima-di__numero"><span aria-hidden="true" data-contatore="140000" data-contatore-dopo="+">140.000+</span><span class="solo-lettori">140.000+</span></p>
+              <p class="prima-di__testo">persone mi seguono sui social</p>
+            </div>
+          </div>
+        </div>
+        <!-- Restano nascoste finché in config.js CITAZIONI_APPROVATE è false -->
+        <div class="messaggi" data-citazioni hidden>
+          <p class="etichetta">Dai vostri messaggi</p>
+          <blockquote class="messaggi__principale"><p>«Non è solo per quello che dici, ma per come lo dici.»</p></blockquote>
+          <div class="messaggi__coppia">
+            <blockquote><p>«Ogni volta che vedo una tua storia mi sento serena.»</p></blockquote>
+            <blockquote><p>«Perché metti pace in me.»</p></blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prova prova--larga" data-dissolvenza>
+      <p class="prova__titolo">Prima di te, l’hanno già provato.</p>
+      <p class="prova__sotto">Ecco alcuni messaggi.</p>
+      <div class="carosello" data-carosello>
+        <div class="carosello__binario" tabindex="0" role="region" aria-label="Messaggi di chi ha provato il rituale" data-carosello-binario>
+          <figure class="carosello__card">
+            <img src="assets/img/prova-1.webp" width="900" height="423" loading="lazy" decoding="async"
+                 alt="Messaggio WhatsApp: «Bravo Andrea, è stato facile seguirti, professionale e chiaro, come sempre! E l’esercizio è efficace!! Un’altra pillola del tuo sapere da serbare con cura e mettere in pratica.»">
+          </figure>
+          <figure class="carosello__card">
+            <img src="assets/img/prova-2.webp" width="900" height="669" loading="lazy" decoding="async"
+                 alt="Messaggio WhatsApp: «Ciao Andrea, mi è piaciuto molto seguire i rituali. Mi sembrava che tu fossi vicino e la tua voce mi guidava in questa bellissima esperienza. Prendersi una pausa di benessere dona serenità e pienezza di vita. Mi sento rinata. Ti ringrazio per queste perle di benessere che ci doni. Un affettuoso abbraccio!»">
+          </figure>
+          <figure class="carosello__card">
+            <img src="assets/img/prova-3.webp" width="900" height="389" loading="lazy" decoding="async"
+                 alt="Messaggio WhatsApp: «Andrea, ho eseguito il rituale del piede e ho seguito alla lettera le tue indicazioni. L’esercizio è stato efficace e ho sentito un beneficio da entrambi i piedi. Grazie, e spero che tu ce ne insegni altri.»">
+          </figure>
+          <figure class="carosello__card">
+            <img src="assets/img/prova-4.webp" width="900" height="431" loading="lazy" decoding="async"
+                 alt="Messaggio WhatsApp: «Ciao Andrea, ho eseguito le tue indicazioni e da entrambi ho avuto beneficio. Grazie e tanti saluti, buona giornata!»">
+          </figure>
+        </div>
+        <div class="carosello__controlli">
+          <button type="button" class="carosello__freccia" data-carosello-prec aria-label="Messaggio precedente"><span aria-hidden="true">‹</span></button>
+          <div class="carosello__punti" data-carosello-punti></div>
+          <button type="button" class="carosello__freccia" data-carosello-succ aria-label="Messaggio successivo"><span aria-hidden="true">›</span></button>
+        </div>
+        <p class="carosello__suggerimento" aria-hidden="true">Scorri per leggere</p>
+        <p class="carosello__nota">Messaggi reali, ricevuti su WhatsApp. Nomi nascosti per privacy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. COSA TROVI NEL PERCORSO (con «Non serve saper fare massaggi») ==========
        Le parti del corpo sono scritte in grande: il corpo stesso fa da indice. -->
   <section id="contenuto" class="contenuto chiaro" aria-labelledby="titolo-contenuto">
     <div class="p-colonna">
@@ -196,174 +297,34 @@
       </div>
 
       <p class="contenuto__nota">Da telefono, tablet o computer.<br>L’accesso non scade.</p>
-      <a class="pulsante pulsante--oro p-cta" href="#iscrizione" data-entra>Voglio esserci</a>
-    </div>
-  </section>
-
-  <!-- ========== 4. IL METODO ==========
-       Un filo d'oro unisce i sei momenti, come nel rituale. -->
-  <section id="metodo" class="metodo chiaro metodo--beige" aria-labelledby="titolo-metodo">
-    <div class="p-colonna">
-      <h2 id="titolo-metodo" class="metodo__titolo">Non serve saper fare massaggi.</h2>
-      <p class="metodo__sotto">Ogni rituale segue sempre lo stesso filo, in sei momenti semplici.</p>
-      <ol class="filo">
-        <li><h3>Centratura</h3><p>Ti fermi, respiri, arrivi nel momento.</p></li>
-        <li><h3>Consapevolezza</h3><p>Ascolti la zona prima di iniziare.</p></li>
-        <li><h3>Stretching</h3><p>Quando serve, un allungamento delicato.</p></li>
-        <li><h3>Trattamento senza olio</h3><p>Digitopressione e manovre a secco.</p></li>
-        <li><h3>Massaggio con olio</h3><p>Il gesto si fa fluido e avvolgente.</p></li>
-        <li><h3>Centratura</h3><p>Torni al respiro e senti cosa è cambiato.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ========== 5. CHI SONO E CHI L’HA PROVATO ========== -->
-  <section id="andrea" class="andrea scuro-2" aria-labelledby="titolo-andrea">
-    <div class="andrea__griglia">
-      <div class="andrea__foto">
-        <img src="assets/img/andrea-ritratto-900.webp"
-             srcset="assets/img/andrea-ritratto-480.webp 480w, assets/img/andrea-ritratto-900.webp 900w"
-             sizes="(min-width: 900px) 608px, 100vw"
-             width="900" height="770" loading="lazy" decoding="async"
-             alt="Andrea Paracchini, fondatore di Ritual Touch">
-      </div>
-      <h2 id="titolo-andrea" class="andrea__titolo">Ho visto tante persone dimenticarsi di sé.</h2>
-      <div class="andrea__testo">
-        <p data-dissolvenza>In questi anni sono entrato in tante case. Ho visto persone stanche, che corrono tutto il giorno e si mettono sempre per ultime. E ho visto cosa cambia quando si concedono anche solo pochi minuti.</p>
-        <p data-dissolvenza>Sono Andrea, massaggiatore professionista e massoterapista MCB. Da oltre 8 anni lavoro a domicilio, nelle case delle persone: più di 2.300 trattamenti.</p>
-        <p data-dissolvenza>Credo che il contatto sia uno dei modi più semplici per tornare presenti, con sé e con le persone a cui si vuole bene.<br>Ritual Touch nasce da qui.</p>
-        <div class="prima-di">
-          <p class="etichetta prima-di__etichetta">Il mio lavoro</p>
-          <div class="prima-di__numeri">
-            <div class="prima-di__riquadro">
-              <p class="prima-di__numero">8+</p>
-              <p class="prima-di__testo">anni di trattamenti a domicilio</p>
-            </div>
-            <div class="prima-di__riquadro">
-              <p class="prima-di__numero"><span aria-hidden="true" data-contatore="140000" data-contatore-dopo="+">140.000+</span><span class="solo-lettori">140.000+</span></p>
-              <p class="prima-di__testo">persone mi seguono sui social</p>
-            </div>
-          </div>
-          <p class="prima-di__frase">Per anni sono andato io dalle persone.<br>Ora anche il rituale arriva da te.</p>
-        </div>
-        <!-- Restano nascoste finché in config.js CITAZIONI_APPROVATE è false -->
-        <div class="messaggi" data-citazioni hidden>
-          <p class="etichetta">Dai vostri messaggi</p>
-          <blockquote class="messaggi__principale"><p>«Non è solo per quello che dici, ma per come lo dici.»</p></blockquote>
-          <div class="messaggi__coppia">
-            <blockquote><p>«Ogni volta che vedo una tua storia mi sento serena.»</p></blockquote>
-            <blockquote><p>«Perché metti pace in me.»</p></blockquote>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="prova prova--larga" data-dissolvenza>
-      <p class="prova__titolo">Prima di te, l’hanno già provato.</p>
-      <p class="prova__sotto">Ecco alcuni messaggi.</p>
-      <div class="carosello" data-carosello>
-        <div class="carosello__binario" tabindex="0" role="region" aria-label="Messaggi di chi ha provato il rituale" data-carosello-binario>
-          <figure class="carosello__card">
-            <img src="assets/img/prova-1.webp" width="900" height="423" loading="lazy" decoding="async"
-                 alt="Messaggio WhatsApp: «Bravo Andrea, è stato facile seguirti, professionale e chiaro, come sempre! E l’esercizio è efficace!! Un’altra pillola del tuo sapere da serbare con cura e mettere in pratica.»">
-          </figure>
-          <figure class="carosello__card">
-            <img src="assets/img/prova-2.webp" width="900" height="669" loading="lazy" decoding="async"
-                 alt="Messaggio WhatsApp: «Ciao Andrea, mi è piaciuto molto seguire i rituali. Mi sembrava che tu fossi vicino e la tua voce mi guidava in questa bellissima esperienza. Prendersi una pausa di benessere dona serenità e pienezza di vita. Mi sento rinata. Ti ringrazio per queste perle di benessere che ci doni. Un affettuoso abbraccio!»">
-          </figure>
-          <figure class="carosello__card">
-            <img src="assets/img/prova-3.webp" width="900" height="389" loading="lazy" decoding="async"
-                 alt="Messaggio WhatsApp: «Andrea, ho eseguito il rituale del piede e ho seguito alla lettera le tue indicazioni. L’esercizio è stato efficace e ho sentito un beneficio da entrambi i piedi. Grazie, e spero che tu ce ne insegni altri.»">
-          </figure>
-          <figure class="carosello__card">
-            <img src="assets/img/prova-4.webp" width="900" height="431" loading="lazy" decoding="async"
-                 alt="Messaggio WhatsApp: «Ciao Andrea, ho eseguito le tue indicazioni e da entrambi ho avuto beneficio. Grazie e tanti saluti, buona giornata!»">
-          </figure>
-        </div>
-        <div class="carosello__controlli">
-          <button type="button" class="carosello__freccia" data-carosello-prec aria-label="Messaggio precedente"><span aria-hidden="true">‹</span></button>
-          <div class="carosello__punti" data-carosello-punti></div>
-          <button type="button" class="carosello__freccia" data-carosello-succ aria-label="Messaggio successivo"><span aria-hidden="true">›</span></button>
-        </div>
-        <p class="carosello__suggerimento" aria-hidden="true">Scorri per leggere</p>
-        <p class="carosello__nota">Messaggi reali, ricevuti su WhatsApp. Nomi nascosti per privacy.</p>
+      <div id="metodo" class="rassicura scuro" aria-labelledby="titolo-metodo">
+        <h2 id="titolo-metodo" class="rassicura__titolo">Non serve saper <em>fare massaggi.</em></h2>
+        <p class="rassicura__testo">Ogni rituale segue lo stesso filo: ti fermi, respiri, ascolti la zona. Se serve, iniziamo con un leggero stretching. Poi ti mostro, passo dopo passo, come usare le mani per prenderti cura di te e di chi vuoi bene.</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== 6. PER LA NATURA ==========
-       Sezione chiara, allineata a sinistra come le altre: testo a sinistra,
-       collaborazione a destra (sotto, da telefono). -->
-  <section id="natura" class="gesto chiaro" aria-labelledby="titolo-natura">
-    <div class="p-colonna gesto__griglia">
-      <div class="gesto__testo">
-        <h2 id="titolo-natura" class="gesto__titolo">
-          <svg class="gesto__germoglio" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path d="M32 58V30" />
-            <path d="M32 36C32 26 24 19 12 19c0 11 8 17 20 17Z" />
-            <path d="M32 30c0-12 9-20 22-20 0 13-9 20-22 20Z" />
-          </svg>
-          Un gesto anche per la natura
-        </h2>
-        <p>Mentre ti prendi cura di te, qualcosa di buono succede anche fuori. Per ogni persona che entrerà nel percorso, raccoglierò <strong><span data-mozziconi>10</span> mozziconi</strong> da terra.</p>
-        <p>La natura mi sta a cuore da sempre: ogni raccolta la pubblico sul mio profilo, con foto e numeri.</p>
-        <!-- Compare quando in percorso.js scrivi quanti mozziconi sono stati raccolti -->
-        <p class="gesto__raccolti" data-raccolti-box hidden>Finora raccolti insieme: <strong data-raccolti></strong></p>
-      </div>
-      <!-- Niente link: chi legge resta sulla pagina -->
-      <div class="gesto__insieme">
-        <img src="assets/img/10ksteps4future.webp" alt="Logo di 10ksteps4future" width="120" height="120" loading="lazy" decoding="async">
-        <p>In collaborazione con<br><span>10ksteps4future</span></p>
-      </div>
-    </div>
-  </section>
+  <!-- ========== 5. ISCRIZIONE (prima del lancio) ==========
+       Prima il modulo, poi «Cosa ricevi». Stesso Kit, stesso benvenuto. -->
 
-  <!-- ========== 7a. ISCRIZIONE (prima del lancio) ==========
-       Lo stesso modulo della lista d'attesa: stesso Kit, stesso benvenuto. -->
   <section id="iscrizione" class="iscrizione scuro solo-attesa" aria-labelledby="titolo-iscrizione">
     <div class="iscrizione__colonna">
       <h2 id="titolo-iscrizione">Entra nelle Meravigliose Creature</h2>
-      <div class="ricevi" data-prima-iscrizione>
-        <p class="iscrizione__sotto">Per me lo sei già. Lasciando la tua email, ricevi:</p>
-        <ol class="ricevi__lista">
-          <li class="ricevi__voce">
-            <span class="ricevi__numero" aria-hidden="true">1</span>
-            <div>
-              <h3>Prima di chiunque altro</h3>
-              <p>Il percorso completo apre nel 2027: il giorno lo sai prima degli altri.</p>
-            </div>
-          </li>
-          <li class="ricevi__voce">
-            <span class="ricevi__numero" aria-hidden="true">2</span>
-            <div>
-              <h3>Un codice per il prezzo di lancio</h3>
-              <p>Il giorno dell’apertura ricevi via email un codice sconto da usare al momento dell’acquisto. Lo riceve solo chi si è iscritto prima.</p>
-            </div>
-          </li>
-          <li class="ricevi__voce">
-            <span class="ricevi__numero" aria-hidden="true">3</span>
-            <div>
-              <h3>Poche email, scritte per te</h3>
-              <p>Pensieri e piccoli gesti per prenderti un momento tuo. Solo quando ho qualcosa di vero da dirti.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="ricevi__basta">Bastano nome ed email.</p>
-      </div>
 
       <form class="modulo" method="post" novalidate data-modulo>
         <div class="campo">
           <label for="nome">Nome</label>
-          <input id="nome" name="fields[first_name]" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="80" required>
+          <input id="nome" placeholder="Come ti chiami" name="fields[first_name]" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="80" required>
           <p class="errore" id="errore-nome" hidden></p>
         </div>
         <div class="campo">
           <label for="email">Email</label>
-          <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="120" required>
+          <input id="email" placeholder="La tua email" name="email_address" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="120" required>
           <p class="errore" id="errore-email" hidden></p>
         </div>
         <div class="campo">
           <label for="cellulare">Cellulare <span class="facoltativo">· facoltativo</span></label>
-          <input id="cellulare" name="fields[cellulare]" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="25" aria-describedby="aiuto-cellulare">
+          <input id="cellulare" placeholder="Il tuo numero" name="fields[cellulare]" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="25" aria-describedby="aiuto-cellulare">
           <p class="campo__aiuto" id="aiuto-cellulare">Se scrivi il tuo numero e sei tra i primi 10 a scegliere il percorso, ti chiamo per conoscerti.</p>
           <p class="errore" id="errore-cellulare" hidden></p>
         </div>
@@ -372,13 +333,22 @@
           <!-- Il valore arriva a Kit nel campo «consenso» solo se la casella è spuntata.
                Se cambia l'informativa privacy, aggiorna anche la data qui sotto. -->
           <input id="consenso" name="fields[consenso]" type="checkbox" value="Sì, informativa del 29/10/2026" required aria-describedby="nota-consenso">
-          <label for="consenso">Voglio ricevere le email di Ritual Touch. Ho letto l’<a href="/privacy/">informativa privacy</a>.</label>
+          <label for="consenso">Voglio ricevere le email di Ritual Touch.<br>Ho letto l’<a href="/privacy/">informativa privacy</a>.</label>
           <p class="consenso__nota" id="nota-consenso">I tuoi dati sono custoditi con cura.</p>
           <p class="errore" id="errore-consenso" hidden></p>
         </div>
-        <button class="pulsante pulsante--oro" type="submit" data-invia disabled>Voglio esserci</button>
+        <button class="pulsante pulsante--oro" type="submit" data-invia disabled>Pre-iscriviti</button>
         <p class="modulo__stato" data-stato>Iscrizioni in apertura a breve.</p>
       </form>
+
+      <div class="ricevi" data-prima-iscrizione>
+        <h3 class="ricevi__titolo">Cosa ricevi</h3>
+        <ul class="ricevi__elenco">
+          <li><svg class="ricevi__spunta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11"/></svg><p><strong>Lo sai prima di tutti.</strong> Il percorso apre nel 2027: il giorno lo scopri prima di chiunque altro.</p></li>
+          <li><svg class="ricevi__spunta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11"/></svg><p><strong>Un codice per il prezzo di lancio.</strong> Solo chi è pre-iscritto riceve via email il codice sconto il giorno dell’apertura.</p></li>
+          <li><svg class="ricevi__spunta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11"/></svg><p><strong>Poche email, scritte per te.</strong> Pensieri e piccoli gesti, solo quando ho qualcosa di vero da dirti.</p></li>
+        </ul>
+      </div>
 
       <!-- Compare al posto del modulo appena l'iscrizione è partita -->
       <div class="riuscito" data-riuscito hidden tabindex="-1" aria-live="polite">
@@ -405,8 +375,7 @@
     </div>
   </section>
 
-
-  <!-- ========== 7b. PREZZO (dal lancio) ========== -->
+  <!-- ========== 6. PREZZO (dal lancio) ========== -->
   <section id="scegli" class="scegli chiaro solo-vendita" aria-labelledby="titolo-scegli">
     <div class="p-colonna">
       <h2 id="titolo-scegli" class="scegli__titolo">Entra nel percorso</h2>
@@ -440,24 +409,8 @@
     </div>
   </section>
 
-  <!-- ========== 8. DOMANDE E CHIUSURA ========== -->
+  <!-- ========== 7. DOMANDE E CHIUSURA ========== -->
   <section id="faq" class="chiusura chiaro" aria-labelledby="titolo-faq">
-    <!-- Il cerchio del respiro: 3 secondi dentro, 3 trattieni, 3 fuori -->
-    <div class="pausa" data-dissolvenza>
-      <div class="respiro__cerchio" aria-hidden="true">
-        <span class="respiro__anello"></span>
-        <span class="respiro__parole"><span class="respiro__dentro">Inspira</span><span class="respiro__trattieni">Trattieni</span><span class="respiro__fuori">Espira</span></span>
-        <!-- Un puntino per ogni secondo: si accendono uno alla volta, 1, 2, 3 -->
-        <span class="respiro__secondi"><i></i><i></i><i></i></span>
-      </div>
-      <p class="respiro__invito">Rallenta. Respira. Sei qui.</p>
-      <p class="pausa__titolo">Prendersi cura di sé <em>non è un altro compito.</em></p>
-      <p class="pausa__testo">La testa corre tra quello che è stato e quello che sarà. Pochi minuti e un gesto semplice bastano per tornare qui.</p>
-      <p class="pausa__frase">Non devi farlo perfettamente.<br>Concediti solo il momento.</p>
-      <a class="pausa__pulsante" href="#iscrizione" data-entra>Voglio esserci</a>
-      <p class="pausa__nota">I rituali sono esperienze di benessere e non sostituiscono trattamenti o indicazioni mediche.</p>
-    </div>
-
     <div class="faq">
       <p class="etichetta">Domande frequenti</p>
       <h2 id="titolo-faq">Quello che forse ti stai chiedendo.</h2>
@@ -476,6 +429,43 @@
     </div>
   </section>
 
+  <!-- ========== 8. ISCRIZIONE IN FONDO (stessi campi, stessa iscrizione Kit) ========== -->
+  <section id="iscrizione-fine" class="fine scuro solo-attesa" aria-labelledby="titolo-fine" data-fine>
+    <div class="fine__colonna">
+      <h2 id="titolo-fine" class="fine__titolo">Se senti che fa per te, ti aspetto.</h2>
+      <p class="fine__sotto">Entra nelle Meravigliose Creature: quando apre il percorso, lo saprai prima di tutti.</p>
+      <form class="fine__modulo" novalidate data-fine-modulo>
+        <div class="campo">
+          <label for="nome-fine">Nome</label>
+          <input id="nome-fine" placeholder="Come ti chiami" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="80" required>
+          <p class="errore" id="errore-nome-fine" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="email-fine">Email</label>
+          <input id="email-fine" placeholder="La tua email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="120" required>
+          <p class="errore" id="errore-email-fine" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="cellulare-fine">Cellulare <span class="facoltativo">· facoltativo</span></label>
+          <input id="cellulare-fine" placeholder="Il tuo numero" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="25" aria-describedby="aiuto-cellulare-fine">
+          <p class="campo__aiuto" id="aiuto-cellulare-fine">Se scrivi il tuo numero e sei tra i primi 10 a scegliere il percorso, ti chiamo per conoscerti.</p>
+          <p class="errore" id="errore-cellulare-fine" hidden></p>
+        </div>
+        <div class="consenso">
+          <input id="consenso-fine" type="checkbox" required aria-describedby="nota-consenso-fine">
+          <label for="consenso-fine">Voglio ricevere le email di Ritual Touch.<br>Ho letto l’<a href="/privacy/">informativa privacy</a>.</label>
+          <p class="consenso__nota" id="nota-consenso-fine">I tuoi dati sono custoditi con cura.</p>
+          <p class="errore" id="errore-consenso-fine" hidden></p>
+        </div>
+        <button class="pulsante pulsante--oro" type="submit">Pre-iscriviti</button>
+      </form>
+      <div class="fine__riuscito" data-fine-riuscito hidden tabindex="-1" aria-live="polite">
+        <p class="fine__titolo">È bello averti qui<span data-fine-nome></span>.</p>
+        <p class="fine__sotto">Ora sei tra le Meravigliose Creature.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="pie">
@@ -489,6 +479,6 @@
   <p class="pie__legale">Ritual Touch di Paracchini Andrea Mauro Stefano<br><span>P.IVA IT12624470964</span></p>
 </footer>
 
-<a class="cta-fissa" href="#iscrizione" data-cta-fissa data-entra aria-hidden="true" tabindex="-1">Voglio esserci</a>
+<a class="cta-fissa" href="#iscrizione" data-cta-fissa data-entra aria-hidden="true" tabindex="-1">Pre-iscriviti</a>
 </body>
 </html>

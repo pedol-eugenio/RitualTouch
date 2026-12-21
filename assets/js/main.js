@@ -27,7 +27,7 @@
   function testoEtichetta(conVideo, breve) {
     if (!conVideo) return "In arrivo";
     var minuti = parseInt(config.VIDEO_DURATA_MINUTI, 10);
-    if (breve) return minuti > 0 ? "Gratuito · " + minuti + " min" : "Gratuito";
+    if (breve) return minuti > 0 ? "Prima parte · " + minuti + " min" : "Prima parte";
     if (minuti > 0) return "Rituale gratuito · " + minuti + (minuti === 1 ? " minuto" : " minuti");
     return "Rituale gratuito";
   }
@@ -488,9 +488,10 @@
       var sopra = barra ? barra.getBoundingClientRect().bottom : 0;
       var a = arrivo.getBoundingClientRect();
       var i = iscrizione.getBoundingClientRect();
-      var iscrizioneVisibile = i.top < altezza && i.bottom > sopra;
-      // Dalla pausa finale in giù c'è già il suo pulsante: quello fisso si fa da parte
-      var pausa = document.querySelector(".pausa");
+      // Si fa da parte un po' prima che arrivi l'iscrizione, per non coprire la fine della sezione sopra
+      var iscrizioneVisibile = i.top < altezza + 96 && i.bottom > sopra;
+      // Dall'iscrizione in fondo (o dalla pausa finale) in giù c'è già il suo pulsante: quello fisso si fa da parte
+      var pausa = document.querySelector("#iscrizione-fine:not([hidden])") || document.querySelector(".pausa");
       var finePagina = pausa ? pausa.getBoundingClientRect().top < altezza : false;
       var mostra = a.bottom <= sopra && !iscrizioneVisibile && !finePagina;
       if (mostra === pulsante.classList.contains("visibile")) return;

@@ -49,14 +49,6 @@ window.RITUAL_TOUCH_FAQ_ATTESA = [
     risposta: "No, non serve nessuna preparazione. Ogni rituale ti guida passo dopo passo: ti mostro dove appoggiare le mani, come muoverle e con quale ritmo. Conta come ti senti mentre lo fai, non la tecnica. Se un gesto non viene perfetto, va bene così."
   },
   {
-    domanda: "Cosa succede se lascio il numero di cellulare?",
-    risposta: "Se sei tra le prime 10 persone a scegliere il percorso, ti chiamo per conoscerti. Il numero non viene usato per altro."
-  },
-  {
-    domanda: "Come funziona la raccolta dei mozziconi?",
-    risposta: "Per ogni persona che entrerà nel percorso, raccoglierò 10 mozziconi da terra insieme a 10ksteps4future. Un mese dopo l’apertura andiamo a raccoglierli e pubblico la raccolta sul mio profilo, con foto, luoghi e numeri."
-  },
-  {
     domanda: "È un trattamento per dolori o problemi di salute?",
     risposta: "No. I rituali sono esperienze di benessere e presenza: non sono una terapia e non sostituiscono trattamenti o indicazioni mediche. Se hai dolori, una patologia o sei in gravidanza, chiedi prima al tuo medico se i gesti proposti sono adatti a te. E durante il rituale ascolta sempre il tuo corpo: se qualcosa non ti fa stare bene, fermati."
   }
@@ -124,7 +116,7 @@ window.RITUAL_TOUCH_FAQ_PERCORSO = [
 
     // Pulsanti che cambiano con la fase
     [].forEach.call(document.querySelectorAll("[data-entra]"), function (el) {
-      el.textContent = vendita ? "Entra nel percorso" : "Voglio esserci";
+      el.textContent = vendita ? "Entra nel percorso" : (el.getAttribute("data-testo-attesa") || "Pre-iscriviti");
       el.setAttribute("href", vendita ? "#scegli" : "#iscrizione");
     });
 
