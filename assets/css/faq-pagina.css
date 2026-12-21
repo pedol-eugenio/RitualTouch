@@ -1,0 +1,9 @@
+/* Pagina FAQ: dopo le domande, iscrizione, testimonianze e ritorno a «Chi sono» */
+.faq-prova{padding:56px 4px 64px;background-color:var(--verde-2);color:var(--avorio)}
+.faq-prova .prova{max-width:1080px;margin:0 auto;padding-top:0;border-top:0}
+.faq-prova__azione{padding:0 20px}
+.faq-prova__azione{display:flex;justify-content:center;margin-top:36px}
+.faq-prova__azione .pulsante{width:100%;max-width:360px}
+.pie{padding-top:36px}
+.pie::before{display:none}
+@media (min-width:900px){.faq-prova{padding:88px 48px 96px}.faq-prova__azione{padding:0}}
